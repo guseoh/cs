@@ -193,6 +193,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | --- | --- | --- | --- |
 | [PWK-0001](knowledge/PWK-0001.md) | published | PawCycle 전체 시스템·아키텍처·설계 이력·운영 리버스 엔지니어링 가이드 (2026-11-05) | pawcycle |
 | [PWK-0007](knowledge/PWK-0007.md) | published | PawCycle 4단계 G-2 학습 노트 — 혼합 부하 측정 도구와 1만 기준선(설계·코드·리뷰 7건·질문) | pawcycle |
+| [PWK-0008](knowledge/PWK-0008.md) | draft | Java/Spring 백엔드 이력서·포트폴리오 통합 설계 검토 | pawcycle |
 | [PWK-0003](knowledge/PWK-0003.md) | published | PawCycle 4단계 G-1 학습 노트 — 합성 데이터에 backend를 붙이는 규모 측정 환경(설계·코드·트레이드오프) | pawcycle |
 | [PWK-0004](knowledge/PWK-0004.md) | published | PawCycle 1단계 학습 노트 — 결제·재고·정기배송 정합성(동시성 특성 테스트, 고립 결제 성공 확정, Toss) | pawcycle |
 | [PWK-0005](knowledge/PWK-0005.md) | published | PawCycle 2단계 학습 노트 — 장애 관측과 로깅(실패 분류, 작업 지표, 요청 ID, 알림 규칙, 리허설) | pawcycle |
