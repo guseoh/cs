@@ -1,0 +1,24 @@
+name: Auto SVG Attachments validation
+on:
+  pull_request:
+    paths:
+      - ".obsidian/plugins/auto-svg-attachments/**"
+      - "scripts/test_auto_svg_attachments.html"
+      - ".github/workflows/auto-svg-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check plugin syntax
+        run: node --check .obsidian/plugins/auto-svg-attachments/main.js
+      - name: Run SVG regression tests in Chrome
+        run: |
+          google-chrome --headless --no-sandbox --disable-gpu --disable-background-networking --dump-dom "file://$PWD/scripts/test_auto_svg_attachments.html" > /tmp/svg-test.html
+          sed -n '/<pre id="result"/,/<\/pre>/p' /tmp/svg-test.html
+          grep -q 'id="result" data-status="pass"' /tmp/svg-test.html
