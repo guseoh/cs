@@ -102,6 +102,7 @@ function normalizeSvg(raw){
       if(name==="data-d-component"||name==="data-component"){el.removeAttribute(name);continue;}
       if(name==="style"&&el===root&&/^\s*color\s*:\s*(?:#[0-9a-f]{3,8}|rgba?\([\d.,%\s]+\)|[a-z]+)\s*;?\s*$/i.test(value)){el.removeAttribute(name);continue;}
       if(!attrs.has(name)||(namespaceURI&&name!=="xmlns"))throw Error("지원하지 않는 SVG 속성: "+safeName(name));
+      if(name!=="xmlns"&&(value.includes("\\")||value.includes("/*")))throw Error("지원하지 않는 SVG 속성 값: "+safeName(name));
       if(/url\s*\(/i.test(value)&&!/^url\(\s*#[\w:.-]+\s*\)$/i.test(value))throw Error("외부 참조 금지");
       if(/(?:javascript|data|https?):/i.test(value)&&name!=="xmlns")throw Error("외부 값 금지");
       if(/^currentColor$/i.test(value.trim())){el.setAttribute(name,"#ededed");themed=true;}
