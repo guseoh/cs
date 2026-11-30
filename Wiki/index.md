@@ -92,6 +92,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [PWC-0146](decisions/PWC-0146.md) | accepted | V11 학습 집중·네 가지 지도와 기능별 분석 깊이·Working Roadmap | pawcycle |
 | [PWC-0147](decisions/PWC-0147.md) | accepted | PawCycle 기술 포트폴리오 통합 템플릿 V1 | pawcycle |
 | [PWC-0148](decisions/PWC-0148.md) | accepted | 두 핵심 프로젝트 집중 및 실험·운영·AI 차별화 방향 | pawcycle |
+| [PWC-0149](decisions/PWC-0149.md) | accepted | 통합 PDF A3 83% 및 최대 4페이지 | pawcycle |
 | [PWC-0014](decisions/PWC-0014.md) | accepted | Preserve Subscription locks, version CAS and unique constraints | pawcycle |
 | [PWC-0015](decisions/PWC-0015.md) | accepted | Historical AWS vs OCI same-host Observability | pawcycle |
 | [PWC-0016](decisions/PWC-0016.md) | accepted | Payment PROCESSING query-only manual recovery policy | pawcycle |
