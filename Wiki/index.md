@@ -94,6 +94,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [PWC-0148](decisions/PWC-0148.md) | accepted | 두 핵심 프로젝트 집중 및 실험·운영·AI 차별화 방향 | pawcycle |
 | [PWC-0149](decisions/PWC-0149.md) | accepted | 통합 PDF A3 83% 및 최대 4페이지 | pawcycle |
 | [PWC-0150](decisions/PWC-0150.md) | accepted | XYZ와 문제·과정·해결 경험 서술 결합 | pawcycle |
+| [PWC-0151](decisions/PWC-0151.md) | accepted | 통합 이력서 독립 기술 글 영역 제거 | pawcycle |
 | [PWC-0014](decisions/PWC-0014.md) | accepted | Preserve Subscription locks, version CAS and unique constraints | pawcycle |
 | [PWC-0015](decisions/PWC-0015.md) | accepted | Historical AWS vs OCI same-host Observability | pawcycle |
 | [PWC-0016](decisions/PWC-0016.md) | accepted | Payment PROCESSING query-only manual recovery policy | pawcycle |
