@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Auto SVG Attachments regression</title>
+<pre id="result">RUNNING</pre>
+<script>
+window.module={exports:{}};
+window.require=(name)=>{
+  if(name==="obsidian")return {Plugin:class {},Notice:class {},MarkdownView:class {},htmlToMarkdown:()=>""};
+  if(name==="crypto")return {createHash:()=>{throw Error("unused hash")}};
+  throw Error("Unexpected require "+name);
+};
+window.Buffer={from:(data,encoding)=>{
+  if(encoding!=="base64")throw Error("Unexpected encoding");
+  return {toString:()=>new TextDecoder().decode(Uint8Array.from(atob(data),c=>c.charCodeAt(0)))};
+}};
+</script>
+<script src="../.obsidian/plugins/auto-svg-attachments/main.js"></script>
+<script>
+(async()=>{
+ const {findImages,decodeSvg,normalizeSvg,convertText,pasteText,saveSvg}=module.exports;
+ const result=document.querySelector("#result"),passed=[],failed=[];
+ const assert=(ok,msg="assertion failed")=>{if(!ok)throw Error(msg)};
+ const eq=(a,b)=>assert(a===b,JSON.stringify([a,b]));
+ const rejects=(fn,pattern)=>{let error;try{fn()}catch(e){error=e}assert(error&&pattern.test(error.message),"Expected rejection: "+pattern)};
+ const test=async(name,fn)=>{try{await fn();passed.push(name)}catch(e){failed.push(name+": "+e.message)}};
+ const svg=(inner,attrs="")=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 218" width="100%" '+attrs+'>'+inner+'</svg>';
+ const raw=svg('<text x="267" y="122" fontSize="13" textDecoration="line-through" fill="currentColor">값 = 10</text>','data-d-component="svg" fill="currentColor" style="color:rgb(237, 237, 237)"');
+ const uri=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+ const u=uri(raw),md="![diagram|450]("+u+")";
+ const clip=values=>({getData:k=>values[k]||""});
+ await test("reported camelCase and Korean text",()=>{let out=normalizeSvg(decodeSvg(u));assert(out.includes('text-decoration="line-through"'));assert(out.includes('font-size="13"'));assert(out.includes("값 = 10"));assert(out.includes("#1c1c1c"));assert(out.includes("#ededed"));assert(!out.includes("data-d-component"));assert(!out.includes("textDecoration"));});
+ await test("standard decoration and viewBox preserved",()=>{let out=normalizeSvg(svg('<text text-decoration="line-through">x</text>'));assert(out.includes('viewBox="0 0 340 218"'));assert(out.includes('width="340"'));assert(!out.includes("#1c1c1c"));});
+ await test("identical aliases accepted",()=>assert(normalizeSvg(svg('<text textDecoration="line-through" text-decoration="line-through">x</text>')).includes('text-decoration="line-through"')));
+ await test("conflicting aliases rejected",()=>rejects(()=>normalizeSvg(svg('<text textDecoration="line-through" text-decoration="none">x</text>')),/충돌/));
+ await test("safe style and precedence",()=>{let out=normalizeSvg(svg('<text fill="red" style="fill:#123456; text-decoration:line-through; font-size:13px">x</text>'));assert(out.includes('fill="#123456"'));assert(out.includes('text-decoration="line-through"'));assert(!out.includes("style="));});
+ await test("external and executable SVG rejected",()=>{for(const bad of ['<script/>','<foreignObject/>','<image href="https://example.com/a"/>','<rect onclick="x"/>','<rect fill="url(https://example.com/a)"/>','<rect style="fill:url(https://example.com/a)"/>','<rect style="fill:u\\72l(https://example.com/a)"/>','<rect fill="u\\72l(https://example.com/a)"/>','<rect style="background:red"/>','<use href="#a"/>'])rejects(()=>normalizeSvg(svg(bad)),/금지|지원하지/);});
+ await test("DOCTYPE and malformed XML rejected",()=>{rejects(()=>normalizeSvg('<!DOCTYPE svg>'+raw),/금지/);rejects(()=>normalizeSvg('<svg>'),/XML/);});
+ await test("local marker and gradient references",()=>assert(normalizeSvg(svg('<defs><linearGradient id="g"><stop offset="0" stopColor="#fff"/></linearGradient></defs><rect fill="url(#g)"/>')).includes('url(#g)')));
+ await test("URI and base64 decode",()=>{eq(decodeSvg(u),raw);let b64=btoa(String.fromCharCode(...new TextEncoder().encode(raw)));eq(decodeSvg("data:image/svg+xml;base64,"+b64),raw);});
+ await test("standalone, Markdown, angle, and CRLF offsets",()=>{for(const input of [u,md,"![x](<"+u+">)","before\r\n  "+u+"\r\nafter"]){const a=findImages(input);eq(a.length,1);eq(a[0].uri,u);assert(input.slice(a[0].from,a[0].to).includes(u));}eq(findImages(md)[0].width,450);});
+ await test("code YAML prose PNG untouched",()=>{for(const input of ["~~~\n"+u+"\n~~~","    "+u,"---\n"+u+"\n---","note "+u,String.fromCharCode(96)+md+String.fromCharCode(96),"![x](data:image/png;base64,AA)"])eq(findImages(input).length,0);});
+ await test("clipboard plain, HTML fallback, SVG MIME",()=>{eq(pasteText(clip({"text/plain":u}),()=>""),u);eq(pasteText(clip({"text/html":"<img src='"+u+"'>"}),()=>md),md);eq(decodeSvg(pasteText(clip({"image/svg+xml":raw}),()=>"")),raw);eq(pasteText(clip({"text/plain":"other","image/svg+xml":raw}),()=>""),null);});
+ await test("mixed success failure and diagnostic",async()=>{let bad=uri(svg('<rect onclick="x"/>')),input=u+"\n"+bad;let out=await convertText(input,findImages(input),async()=>"a.svg",normalizeSvg);eq(out.converted,1);eq(out.failed,1);assert(out.text.startsWith("![[a.svg|350]]"));assert(out.text.endsWith(bad));assert(out.errors[0].includes("onclick"));});
+ await test("save failure preserves original without leaking path",async()=>{let out=await convertText(u,findImages(u),async()=>{throw Error("private path")},normalizeSvg);eq(out.text,u);eq(out.errors[0],"SVG 첨부 저장 실패");});
+ await test("malformed URL and image count limit",async()=>{const bad="data:image/svg+xml,%ZZ";let out=await convertText(bad,findImages(bad),async()=>"a.svg",normalizeSvg);eq(out.text,bad);eq(out.errors[0],"SVG URL 인코딩 오류");let many=Array(21).fill(u).join("\n");out=await convertText(many,findImages(many),async()=>"a.svg",normalizeSvg);eq(out.converted,20);eq(out.failed,1);assert(out.text.endsWith(u));});
+ await test("same hash reuses attachment",async()=>{let files=new Map(),created=0;const vault={getAbstractFileByPath:p=>files.has(p)?p:null,createFolder:async p=>files.set(p,"folder"),create:async(p,s)=>{created++;files.set(p,s)},read:async p=>files.get(p)};const a=await saveSvg(vault,raw,()=>"hash");eq(await saveSvg(vault,raw,()=>"hash"),a);eq(created,1);});
+ result.textContent=(failed.length?"FAIL":"PASS")+" "+passed.length+"/"+(passed.length+failed.length)+"\n"+passed.join("\n")+"\n"+failed.join("\n");
+ result.dataset.status=failed.length?"fail":"pass";
+})().catch(e=>{document.querySelector("#result").textContent="FAIL "+e.stack});
+</script>
