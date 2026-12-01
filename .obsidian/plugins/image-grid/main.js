@@ -31,7 +31,13 @@ var DEFAULT_CONFIG = {
 };
 
 // src/parser.ts
-var IMAGE_REGEX = /^!\[\[([^\]|]+?)(?:\|(\d+))?\]\]$/;
+function parseImageLine(line) {
+  const match = line.match(/^!\[\[([^\]|]+)(?:\|([^\]|]*))?(?:\|(\d+))?\]\]$/);
+  if (!match) return null;
+  const [, path, option, width] = match;
+  const sizeOnly = width === undefined && option !== undefined && /^\d+$/.test(option);
+  return { path, caption: sizeOnly ? "" : (option || "").trim(), size: width !== undefined ? parseInt(width, 10) : sizeOnly ? parseInt(option, 10) : null };
+}
 var CONFIG_REGEX = /^(\w+)\s*:\s*(.+)$/;
 var CONFIG_PARSERS = {
   columns: (value, config) => {
@@ -49,13 +55,10 @@ function parseGridBlock(source) {
   let configSection = true;
   const lines = source.split("\n").map((line) => line.trim()).filter((line) => line.length > 0);
   for (const line of lines) {
-    const imageMatch = line.match(IMAGE_REGEX);
-    if (imageMatch) {
+    const image = parseImageLine(line);
+    if (image) {
       configSection = false;
-      images.push({
-        path: imageMatch[1],
-        size: imageMatch[2] ? parseInt(imageMatch[2], 10) : null
-      });
+      images.push(image);
       continue;
     }
     if (configSection) {
@@ -122,20 +125,29 @@ function renderGrid(result, container, app, sourcePath) {
       });
       continue;
     }
-    const img = cell.createEl("img", {
+    // Own the figure: Image Captions skips images already inside a FIGURE.
+    // This prevents file-path captions and duplicate captions in either plugin state.
+    const figure = cell.createEl("figure", { cls: "image-grid-figure" });
+    const img = figure.createEl("img", {
       cls: "image-grid-img",
       attr: {
         src: file instanceof import_obsidian.TFile ? app.vault.getResourcePath(file) : "",
-        alt: image.path,
+        alt: image.caption,
         loading: "lazy"
       }
     });
     if (image.size) {
       img.style.maxWidth = `${image.size}px`;
     }
+    if (image.caption) {
+      figure.createEl("figcaption", {
+        cls: "image-grid-caption image-captions-caption",
+        text: image.caption
+      });
+    }
     const imgSrc = (_a = img.getAttribute("src")) != null ? _a : "";
     cell.addEventListener("click", () => {
-      openLightbox(imgSrc, image.path);
+      openLightbox(imgSrc, image.caption);
     });
   }
 }
