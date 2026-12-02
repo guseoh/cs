@@ -4,7 +4,7 @@ type: project
 project: backend-learning
 status: active
 created_at: 2026-11-04
-updated_at: 2026-11-27
+updated_at: 2026-12-02
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -13,10 +13,20 @@ sources:
   - https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md
 depends_on: []
 supersedes: []
-related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
+
+## 2026-12-02 — Large-scale Board 3일 집중 구현·Slice 학습 및 점진적 설계
+
+[확정 결정 BLR-0018](../decisions/BLR-0018.md) 및 [Board README PR #10](https://github.com/guseoh/large-scale-board/pull/10)을 따른다. 하루 10시간 이상, 3일간 기존 S01~S08과 Phase 0~13 전체 구현·실험 완료를 목표로 한다. 이전 하루 2시간 계획은 이번 스프린트에 적용하지 않는다. Java/Spring/JPA/Security 개념 학습을 병행한다.
+
+- **학습 단위:** 하나의 Slice에 필요한 모든 파일의 완성 코드와 구현 순서·이유·요청 흐름·실행/검증을 한 번에 안내한다. 사용자가 직접 코드를 작성하고 모르는 부분만 질문한다. 파일별 진행 요청 및 강제 퀴즈/재구현은 하지 않는다.
+- **설계:** 초기에는 단순하고 올바른 구현을 우선하며 요구사항 없는 중복 방어·추상화·디자인 패턴을 추가하지 않는다. 필수 보안, 데이터 정합성, 트랜잭션과 실제 불변식은 유지한다. OOP/디자인 패턴 학습은 실제 한계와 대안의 트레이드오프를 경험한 뒤 리팩터링과 연결한다.
+- **다음 작업:** 기존 구현을 보존하고 깨끗한 학습 기준점에서 재시작하는 방안을 검토한다. 시작 커밋·브랜치·실제 초기화는 미확정이며, 문서 반영 외 실행 코드 변경과 테스트/실험 결과는 이번 결정으로 확인되지 않았다.
+- 기존 로드맵, 측정·장애 실험 완료 기준, 사용자 직접 구현 및 AI 테스트 지원 역할을 보존한다. 3일 목표의 달성 여부는 미검증이다.
+
 
 ## 2026-11-25 — Obsidian 학습 도식화 저장 방식 개선
 
@@ -65,7 +75,7 @@ The learning tracks have intentionally different formats:
 | --- | --- |
 | CS | University-style independent subject/chapter learning; revisit when concepts recur in projects. Theory notes and project evidence remain distinct. |
 | Java / Spring / OOP | Foundation and direct coding understanding take priority. |
-| [Large-scale Board](https://github.com/guseoh/large-scale-board) | Planned ~2 hours/day, user-written Java/Spring code and progressively deeper metrics, performance/concurrency and failure experiments. **Preserve** existing Pure Java → Design Baseline → Spring → Phase 0–13 and source completion criteria. |
+| [Large-scale Board](https://github.com/guseoh/large-scale-board) | Historical ~2 hours/day plan (superseded for the 2026-12-02 sprint), user-written Java/Spring code and progressively deeper metrics, performance/concurrency and failure experiments. **Preserve** existing Pure Java → Design Baseline → Spring → Phase 0–13 and source completion criteria. |
 | System design books | Study the design reasoning chapter by chapter in **가상 면접 사례로 배우는 대규모 시스템 설계 기초** volumes 1 and 2; not a requirement to implement each chapter. |
 | Domain-based design & AI | Separate domain candidates for architectural choices and AI-assisted implementation/verification; logistics, event analytics and video streaming are **candidates**, not a final selection. |
 | Sentry | Learning integration planned in Board; portfolio adoption only after comparing trade-offs and actual need. |
@@ -197,7 +207,7 @@ The user **approved the detailed curriculum** documented in [BLK-0002](../knowle
 
 - **Ubuntu track:** start [BLK-0001 phase 0](../knowledge/BLK-0001.md) by discovering the actual Windows/WSL installation state, then proceed only from observed outputs. The local Ubuntu version, VM product, installed tools, completed exercises and real configuration are **not yet verified**.
 
-- Large-scale Board: **1단계 1-B(가입 API) 마무리 → 1-C**부터 이어간다(위 2026-11-19 항목). 실제 코드·테스트 상태는 항상 Board 저장소와 Wiki 진행표에서 다시 확인한다.
+- Large-scale Board: [BLR-0018](../decisions/BLR-0018.md)에 따라 3일 집중 Slice 학습을 진행한다. 깨끗한 기준점 재시작 방안은 검토 중이며, 실제 코드·테스트 상태는 Board 저장소와 Wiki 진행표에서 확인한다. 2026-11-19의 1-B 진행 기록은 과거 이력으로 보존한다.
 - **새 통합 학습 프로젝트는 여섯 독립 앱 및 설계 교재 1·2권 트랙으로 확정**했다. 첫 집중 분야는 물류이며 실제 저장소·코드·세부 기술 스택과 각 영역의 일정/완료 기준은 아직 미정이다.
 - Sentry installation milestone, portfolio tool selection and measured benefits are **not verified**.
 - Cloud and AI study expansion has no fixed start date. Backend-versus-adjacent-role boundaries may be refined through actual requirements.
