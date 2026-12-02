@@ -4,7 +4,7 @@ type: project
 project: backend-learning
 status: active
 created_at: 2026-11-04
-updated_at: 2026-12-02
+updated_at: 2026-12-03
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -13,16 +13,22 @@ sources:
   - https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md
 depends_on: []
 supersedes: []
-related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
+
+## 2026-12-03 — Large-scale Board 시스템 설계·장애 실험과 기술 학습
+
+[BLR-0019](../decisions/BLR-0019.md)에 따라 게시판 기능을 직접 구현하면서 Spring MVC·DI·검증·예외·테스트를 학습하고, JPA의 데이터 접근·트랜잭션과 Spring Security의 인증·인가를 실제 기능에 적용한다. 프로젝트 로드맵을 따라 요구사항과 제약을 정리하고 설계 대안을 비교하며, 성능과 장애 시 동작을 재현·측정한다. 인프런 강의는 참고 자료로 사용한다.
+
+첫 구현은 Article REST API이며, 이후 정합성·규모·복구 요구가 생기는 시점에 설계를 발전시킨다. Spring Batch와 추가 기술은 후속 학습 범위이며 구체 기능·순서는 미확정이다. 이번 기록의 검증 범위는 학습 방향의 확정이다. 코드와 실험 진행은 프로젝트 저장소에서 확인한다.
 
 ## 2026-12-02 — Large-scale Board 3일 집중 구현·Slice 학습 및 점진적 설계
 
 [확정 결정 BLR-0018](../decisions/BLR-0018.md) 및 [Board README PR #10](https://github.com/guseoh/large-scale-board/pull/10)을 따른다. 하루 10시간 이상, 3일간 기존 S01~S08과 Phase 0~13 전체 구현·실험 완료를 목표로 한다. 이전 하루 2시간 계획은 이번 스프린트에 적용하지 않는다. Java/Spring/JPA/Security 개념 학습을 병행한다.
 
-- **학습 모델:** [쿠케의 대규모 시스템 설계 - 게시판](https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81%EB%B6%80%ED%8A%B8%EB%A1%9C-%EB%8C%80%EA%B7%9C%EB%AA%A8-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%84%A4%EA%B3%84-%EA%B2%8C%EC%8B%9C%ED%8C%90?cid=334365) 공개 커리큘럼을 기반으로 기존 Phase 0~7을 구체화하고 Phase 8~13의 분산 시스템 실험을 확장한다. 독립 구현과 검증을 진행하며 현재 요구에 맞는 MVC/OOP 설계를 처음부터 적용한다.
+- **참고 자료:** [쿠케의 대규모 시스템 설계 - 게시판](https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81%EB%B6%80%ED%8A%B8%EB%A1%9C-%EB%8C%80%EA%B7%9C%EB%AA%A8-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%84%A4%EA%B3%84-%EA%B2%8C%EC%8B%9C%ED%8C%90?cid=334365) 공개 커리큘럼을 참고한다. Phase 0~7의 단일 시스템과 Phase 8~13의 분산 시스템은 프로젝트의 요구사항과 실험 목표에 맞춰 구현·검증하고, MVC/OOP 설계를 첫 Slice부터 적용한다. 강의의 활용 범위는 [BLR-0019](../decisions/BLR-0019.md)를 따른다.
 - **학습 단위:** 하나의 Slice에 필요한 모든 파일의 완성 코드와 구현 순서·이유·요청 흐름·실행/검증을 한 번에 안내한다. 사용자가 직접 코드를 작성하고 모르는 부분만 질문한다. 파일별 진행 요청 및 강제 퀴즈/재구현은 하지 않는다.
 - **설계:** 초기에는 단순하고 올바른 구현을 우선하며 요구사항 없는 중복 방어·추상화·디자인 패턴을 추가하지 않는다. 필수 보안, 데이터 정합성, 트랜잭션과 실제 불변식은 유지한다. MVC와 기본 OOP(캡슐화·책임 분리·도메인 행위·DI 등)는 첫 Slice부터 정상 적용하며 현재 요구에 적합한 SOLID 원칙·패턴도 초기부터 사용할 수 있다. 의도적으로 나쁜 코드나 절차지향 코드를 작성하지 않는다. 이후 OOP/디자인 패턴 심화 학습은 실제 한계와 대안의 트레이드오프를 경험한 뒤 리팩터링과 연결한다.
 - **다음 작업:** 기존 구현을 보존하고 깨끗한 학습 기준점에서 재시작하는 방안을 검토한다. 시작 커밋·브랜치·실제 초기화는 미확정이며, 문서 반영 외 실행 코드 변경과 테스트/실험 결과는 이번 결정으로 확인되지 않았다.
