@@ -26,6 +26,8 @@ related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-000
 
 [BLR-0020](../decisions/BLR-0020.md)에 따라 게시판을 상태 전이와 업무 규칙이 있는 도메인으로 확장하고, 신입~3년차 Java·Spring 채용공고의 필수·우대 역량을 기능·실험·검증에 연결한다. 기술 커뮤니티 모임과 정원제 신청을 첫 확장 후보로 검토한다. 구체적인 기능, 기술 확장 순서 및 일정은 제안 단계다.
 
+다른 세션에서는 프로젝트의 `docs/LEARNING_PROGRESS.md`에서 현재 작업, 최신 검증 근거와 다음 작업을 확인한다. 학습 로드맵과 Phase 체크리스트는 [프로젝트 PR #10](https://github.com/guseoh/large-scale-board/pull/10)에 추가됐다. Phase 완료 여부와 근거는 프로젝트 진행표를 따른다.
+
 ## 2026-12-02 — Large-scale Board 3일 집중 구현·Slice 학습 및 점진적 설계
 
 [확정 결정 BLR-0018](../decisions/BLR-0018.md) 및 [Board README PR #10](https://github.com/guseoh/large-scale-board/pull/10)을 따른다. 하루 10시간 이상, 3일간 기존 S01~S08과 Phase 0~13 전체 구현·실험 완료를 목표로 한다. 이전 하루 2시간 계획은 이번 스프린트에 적용하지 않는다. Java/Spring/JPA/Security 개념 학습을 병행한다.
