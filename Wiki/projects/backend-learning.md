@@ -13,7 +13,7 @@ sources:
   - https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md
 depends_on: []
 supersedes: []
-related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
@@ -23,6 +23,8 @@ related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-000
 [BLR-0019](../decisions/BLR-0019.md)에 따라 게시판 기능을 직접 구현하면서 Spring MVC·DI·검증·예외·테스트를 학습하고, JPA의 데이터 접근·트랜잭션과 Spring Security의 인증·인가를 실제 기능에 적용한다. 프로젝트 로드맵을 따라 요구사항과 제약을 정리하고 설계 대안을 비교하며, 성능과 장애 시 동작을 재현·측정한다. 인프런 강의는 참고 자료로 사용한다.
 
 첫 구현은 Article REST API이며, 이후 정합성·규모·복구 요구가 생기는 시점에 설계를 발전시킨다. Spring Batch와 추가 기술은 후속 학습 범위이며 구체 기능·순서는 미확정이다. 이번 기록의 검증 범위는 학습 방향의 확정이다. 코드와 실험 진행은 프로젝트 저장소에서 확인한다.
+
+[BLR-0020](../decisions/BLR-0020.md)에 따라 게시판을 상태 전이와 업무 규칙이 있는 도메인으로 확장하고, 신입~3년차 Java·Spring 채용공고의 필수·우대 역량을 기능·실험·검증에 연결한다. 기술 커뮤니티 모임과 정원제 신청을 첫 확장 후보로 검토한다. 구체적인 기능, 기술 확장 순서 및 일정은 제안 단계다.
 
 ## 2026-12-02 — Large-scale Board 3일 집중 구현·Slice 학습 및 점진적 설계
 
