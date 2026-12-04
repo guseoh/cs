@@ -27,6 +27,8 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003]
 
 ## 현재 상태 (2026-12-04)
 
+> **후속 사용자 기준:** 사용자가 제공한 2026-12-04 재설계 문서를 이후 검토의 우선 기준으로 삼는다. 핵심 방향은 프로젝트/작업 중심에서 터미널 중심으로 전환하고 기존 실행 모델과 저장소를 재사용하며 Electron을 유지하는 것이다. 앞선 독립 Daemon·Tauri·세션 분리 제안은 현행 계획의 필수 범위가 아니므로 참고 후보로만 취급한다. 문서 전체 및 비공개 세부 사항은 중앙 Wiki에 복제하지 않는다. 구현 완료와 실측은 원본 작업 브랜치에서 별도 확인한다.
+
 - 기준 소스: [Hermit main 커밋 e893b27](https://github.com/guseoh/hermit/commit/e893b27b975f4695cac6865ca533669eb8b43850); 주요 실행·UI 파일 및 인수인계 문서 부분 정적 검토.
 - **현행 제품은 Terminal-first**: 11월 30일~12월 1일 UI 개편 기록(PR #6)과 현재 `workspace.js`는 자체 채팅 UI 제거, Codex·Claude Code·agy 실제 TUI 사용, Claude session ID와 Codex thread ID 재개를 명시한다. `codex-host.cjs`는 사용량 조회용이다. README의 과거 채팅 설명은 현행 코드와 불일치한다.
 - `panels.js`는 통합 분할 트리 및 탭 모델, `renderer/core/pty-bridge.mjs`는 명시적 대상 터미널 붙여넣기, `renderer/agents/orchestrator.mjs`는 Hook 및 Handoff 기반 다단계 파이프라인을 이미 제공한다. 신규 기능으로 다시 계획하지 않는다.
