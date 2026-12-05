@@ -4,7 +4,7 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-27
-updated_at: 2026-12-04
+updated_at: 2026-12-05
 evidence_level: source-verified
 capture_mode: manual
 sources:
@@ -67,3 +67,12 @@ related_to: [PRJ-DEVELOPMENT-TOOLING, SHD-0001, SHK-0003]
 
 - **소스 검증 완료:** `guseoh/hermit` 커밋 `dc07cb3`의 메인·프리로드·렌더러·PowerShell·스타일·문서(`docs/handoff.md`, `docs/history.md`, `docs/STYLEGUIDE.md`, `docs/design/`) 전수 정독 및 `changes.cjs` NUL 바이트(588행) 직접 확인. 문서 커밋 `b12629b`의 `main` 반영 확인.
 - **미검증:** 이번 분석·문서화 과정에서 Hermit 앱 실행, `npm test`, `node test/ui-smoke.cjs`, 자동 업데이트 및 실제 Codex·Claude·`agy` CLI 호출은 새로 실행하지 않았다.
+
+## 2026-12-05 — 터미널 중심 재설계 배포 후 점검
+
+기준: [main 6dce2c0](https://github.com/guseoh/hermit/commit/6dce2c0369e403cf595ebff16660290e4127faac), [개편 PR #17](https://github.com/guseoh/hermit/pull/17), [CI 경로 수정 PR #18](https://github.com/guseoh/hermit/pull/18). 기준 e893b27 이후 29개 커밋이며 두 PR 병합 및 해당 main의 Release 실행 #27 성공을 확인했다. 워크플로 버전 계산상 v0.1.29이다. 실제 설치 파일·사용자 PC는 독립 확인하지 않았다.
+
+- 구현 확인: 공통 터미널 표시 모델의 네 상태 축, 터미널 중심 목록, 탭 배치 프리셋 및 최대화, 출력 펌프와 ACK 흐름 제어, WebGL 해제, 청크 기반 사용량 집계, 업데이트 정보, 구조화 인계 및 파이프라인 저장/복원, 외부 PowerShell 상태 조회. 기존 독립 Daemon·전면 프레임워크 전환은 필수 범위가 아니다.
+- 실제 기본 패널 단축키는 Alt+1/Alt+2이며 기존 Ctrl+B/Ctrl+L 제안과 다르다. 이는 소스에서 확인한 구현 상태이지 별도 사용자 정책 변경을 확정하는 기록이 아니다.
+- 검증 범위: 병합 PR에서 단위 테스트 255개 및 UI 스모크 통과를 보고했다. 실제 CLI 전체 파이프라인, 실제 재시작 복원, Zellij 실기는 미확인이라고 명시했다. 정적 분석에서 기능 완성도와 동작 보장을 구분한다.
+- 후속 후보(미확정): 붙여넣기와 자동 제출 간 확인 가능한 경계, 병렬 결과 선택과 실제 반영 증거 연결, 파이프라인 저장 오류 및 이벤트 중복 처리, 터미널 목록의 안정적인 키 기반 부분 갱신, 프로젝트 경로 정규화, 외부 제어 권한·ACL 검증, Windows IME·대량 출력·업데이트 중 작업 보존 실기. 상세 재사용 원리는 [SHK-0003](../knowledge/SHK-0003.md)의 후속 절 참조.
