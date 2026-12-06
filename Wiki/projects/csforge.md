@@ -25,7 +25,7 @@ sources:
   - https://github.com/guseoh/csforge/blob/main/.github/workflows/content-sync.yml
 depends_on: []
 supersedes: []
-related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-0007, CSK-0001]
+related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-0007, CSK-0001, CSF-0008]
 ---
 # CSForge — source-verified project snapshot
 
@@ -62,6 +62,7 @@ related_to: [CSF-0001, CSF-0002, CSF-0003, CSF-0004, CSF-0005, CSF-0006, CSF-000
 - 후속 권장 순서: 기존 refactor 보존 → 별도 통합 브랜치에서 main 충돌 해결 및 #304 회귀 테스트 검토 → 최종 SHA의 전체 QA·격리 Import → 새 통합 PR. #292·#278·#300은 미완료 유지. 새 PR 생성, 병합, 운영 APPLY는 이번 작업에 포함하지 않았다.
 
 ## Accepted decisions
+- [CSF-0008](../decisions/CSF-0008.md): Codex로 승인된 개선 작업을 진행하고 전체 완료 이후 ChatGPT와 시스템 디자인·아키텍처를 개념부터 원리·이유·코드·트레이드오프까지 강의식으로 학습한다. 외부 강의 수강은 전제로 하지 않는다.
 - [CSF-0007](../decisions/CSF-0007.md): 콘텐츠 개수 테스트는 고정값 대신 콘텐츠 선언에서 기대값을 계산하고, 정본 근거가 없는 값은 하한선으로 둔다.
 - [CSF-0005](../decisions/CSF-0005.md): build and review N-01–N-05 together without serial user approval checkpoints.
 - [CSF-0004](../decisions/CSF-0004.md): prioritize five compact Network diagram units beginning with N-01.
@@ -93,3 +94,7 @@ GitHub PR HEAD/main and verification workflows for #297, #298 and agent-skills #
 ## 2026-12-06 초기 진입 및 렌더링 아키텍처 검토
 
 [CSK-0001](../knowledge/CSK-0001.md)에 CSR/SSR/SSG/ISR, 인증 경계, CDN·HTTP 캐시, Import 트랜잭션과 콘텐츠 revision, 장애·동시성·PWA, 성능 비교 및 단계별 실험 계획을 기록했다. 현재 다음 후보는 AuthGate 개선과 기준선 계측이며, 별도 도입 승인 전에는 프레임워크나 백엔드를 변경하지 않는다. [12월 작업 기록](../journal/csforge/2026-12.md)을 참고한다.
+
+## 2026-12-06 후속 강의 학습 결정
+
+[CSF-0008](../decisions/CSF-0008.md)에 학습 시점 및 방식, 역할 분담, 강의 목차 후보, 증거 보존 및 시작 조건을 확정 기록했다. 다음 단계는 Codex의 개선 PR 및 검증이며, 전체 작업 완료 전에는 강의 착수하지 않는다. 실제 완료된 범위를 확인하여 목차를 조정한다. 학습 정책 승인과 Hybrid Rendering 채택 승인은 별개다.
