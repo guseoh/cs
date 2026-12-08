@@ -36,6 +36,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | --- | --- | --- | --- |
 | [SHD-0001](decisions/SHD-0001.md) | accepted | 개발 작업 도구를 Orca로 통일 | shared |
 | [SHD-0002](decisions/SHD-0002.md) | accepted | Hermit 푸터 사용량 바 현행 디자인·설정 보존 | shared |
+| [SHD-0003](decisions/SHD-0003.md) | accepted | 기술 자체 구현·비교 실험 단일 연구 저장소 | shared |
 | [WIKI-0001](decisions/WIKI-0001.md) | accepted | Separate AI Wiki from Study | llm-wiki |
 | [WIKI-0002](decisions/WIKI-0002.md) | accepted | Existing GitHub Markdown as common source | llm-wiki |
 | [WIKI-0003](decisions/WIKI-0003.md) | accepted | PawCycle AI Project Memory: exhaustive source dispositions and continuous capture | llm-wiki |
