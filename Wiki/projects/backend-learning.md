@@ -4,7 +4,7 @@ type: project
 project: backend-learning
 status: active
 created_at: 2026-11-04
-updated_at: 2026-12-03
+updated_at: 2026-12-08
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -13,10 +13,14 @@ sources:
   - https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md
 depends_on: []
 supersedes: []
-related_to: [BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
+
+## 2026-12-08 — 핵심·구현 우선 개념 학습
+
+[BLR-0021](../decisions/BLR-0021.md)을 현재 개념 학습의 우선 기준으로 적용한다. Java·Spring 등은 핵심 이해와 당장 필요한 사용법을 먼저 학습하고, 내부 구현·설계 원리·상세 정리는 이해가 막히거나 실제 구현에 필요하거나 질문이 발생할 때만 확장한다. 이전 개념 학습 방식의 상충하는 규칙보다 우선하며 기존 목차·프로젝트 계약·노트는 보존한다. 실제 진도와 효과는 미검증이다.
 
 ## 2026-12-03 — Large-scale Board 시스템 설계·장애 실험과 기술 학습
 
