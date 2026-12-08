@@ -100,7 +100,7 @@
   },
   {
     "intent": "현재 개념 학습 절충안",
-    "question": "BLR-0021을 대체한 현재 개념 학습 절충안과 참고 자료 및 선택적 심화 기준은?",
+    "question": "BLR-0021 이후 대체 결정인 현재 개념 학습 절충안과 참고 자료 및 선택적 심화 기준은?",
     "project": "backend-learning",
     "expected_id": "BLR-0022",
     "status": "accepted",
