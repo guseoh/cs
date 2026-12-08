@@ -9,6 +9,8 @@ on:
       - "Templates/Tech Article.md"
       - "scripts/validate_daily_tech.py"
       - "scripts/test_daily_tech.py"
+      - "scripts/export_daily_tech_index.py"
+      - "scripts/test_daily_tech_index.py"
       - "scripts/preflight_daily_tech.py"
       - "scripts/test_daily_tech_preflight.py"
       - ".github/workflows/daily-tech-validation.yml"
@@ -18,6 +20,8 @@ on:
       - "Templates/Tech Article.md"
       - "scripts/validate_daily_tech.py"
       - "scripts/test_daily_tech.py"
+      - "scripts/export_daily_tech_index.py"
+      - "scripts/test_daily_tech_index.py"
       - ".github/workflows/daily-tech-validation.yml"
   workflow_dispatch:
 permissions:
@@ -38,7 +42,7 @@ jobs:
       - name: Validate archive
         run: python scripts/validate_daily_tech.py
       - name: Test archive safety checks
-        run: python -m unittest scripts/test_daily_tech.py scripts/test_daily_tech_preflight.py -v
+        run: python -m unittest scripts/test_daily_tech.py scripts/test_daily_tech_preflight.py scripts/test_daily_tech_index.py -v
       - name: Test Dataview dashboard interactions
         run: node "References/Tech Articles/Dashboard/view.test.cjs"
       - name: Preflight additions-only staging against latest main
@@ -46,3 +50,6 @@ jobs:
         run: |
           git fetch --no-tags origin main
           python scripts/preflight_daily_tech.py --base-ref origin/main
+
+      - name: Export canonical URL index for verified archive
+        run: python scripts/export_daily_tech_index.py
