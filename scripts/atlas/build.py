@@ -198,16 +198,32 @@ def render_index(root):
         populated = [topic for topic in entry["topics"] if (category, topic) in groups]
         if not populated:
             continue
-        lines.extend(("", f"## {entry['title']}"))
+        lines.extend(("", f"### {entry['title']}"))
         for topic in populated:
-            lines.extend(("", f"### {entry['topics'][topic]}", "", *groups[(category, topic)]))
+            lines.extend(("", f"#### {entry['topics'][topic]}", "", *groups[(category, topic)]))
     if unmapped:
         print(f"Atlas skipped unmapped blog categories: {', '.join(sorted(unmapped))}", file=sys.stderr)
     return lines
 
 
+def readme_mode(root):
+    path = root / "scripts" / "atlas" / "config.yml"
+    config = yaml_mapping(path.read_text(encoding="utf-8"), path)
+    mode = config.get("readme_mode", "generated")
+    if mode not in ("manual", "generated"):
+        raise ValueError("readme_mode must be manual or generated")
+    return mode
+
+
 def generated_readme(root):
-    source = (root / "README.md").read_bytes().decode("utf-8")
+    original = (root / "README.md").read_bytes()
+    source = original.decode("utf-8")
+    if readme_mode(root) == "manual":
+        if START in source or END in source:
+            raise ValueError("Manual README must not contain Atlas markers")
+        # Keep source and duplicate validation even without publishing its index.
+        render_index(root)
+        return original
     if source.count(START) != 1 or source.count(END) != 1:
         raise ValueError("README must contain exactly one Atlas marker pair")
     start = re.search(r"(?m)^" + re.escape(START) + r"(\r?\n)", source)
