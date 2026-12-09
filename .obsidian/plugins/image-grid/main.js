@@ -81,27 +81,29 @@ function parseGridBlock(source) {
 
 // src/renderer.ts
 var import_obsidian = require("obsidian");
-function openLightbox(src, alt) {
+function openLightbox(document, src, alt, onDismiss) {
   const overlay = document.createElement("div");
   overlay.addClass("image-grid-lightbox");
   const img = overlay.createEl("img", {
     attr: { src, alt },
     cls: "image-grid-lightbox-img"
   });
-  const dismiss = () => overlay.remove();
+  const dismiss = () => {
+    document.removeEventListener("keydown", onKeydown);
+    overlay.remove();
+    onDismiss();
+  };
   overlay.addEventListener("click", (e) => {
     if (e.target !== img) dismiss();
   });
   const onKeydown = (e) => {
-    if (e.key === "Escape") {
-      dismiss();
-      document.removeEventListener("keydown", onKeydown);
-    }
+    if (e.key === "Escape") dismiss();
   };
   document.addEventListener("keydown", onKeydown);
   document.body.appendChild(overlay);
+  return dismiss;
 }
-function renderGrid(result, container, app, sourcePath) {
+function renderGrid(result, container, app, sourcePath, showLightbox) {
   var _a;
   const { config, images } = result;
   if (images.length === 0) {
@@ -147,21 +149,34 @@ function renderGrid(result, container, app, sourcePath) {
     }
     const imgSrc = (_a = img.getAttribute("src")) != null ? _a : "";
     cell.addEventListener("click", () => {
-      openLightbox(imgSrc, image.caption);
+      showLightbox(cell.ownerDocument, imgSrc, image.caption);
     });
   }
 }
 
 // src/main.ts
 var ImageGridPlugin = class extends import_obsidian2.Plugin {
+  lightboxes = new Map();
+
   onload() {
+    this.registerEvent(this.app.workspace.on("window-close", (_workspaceWindow, window) => {
+      this.lightboxes.get(window.document)?.();
+    }));
     this.registerMarkdownCodeBlockProcessor(
       "image-grid",
       (source, el, ctx) => {
         const result = parseGridBlock(source);
-        renderGrid(result, el, this.app, ctx.sourcePath);
+        renderGrid(result, el, this.app, ctx.sourcePath, (document, src, alt) => {
+          this.lightboxes.get(document)?.();
+          const dismiss = openLightbox(document, src, alt, () => this.lightboxes.delete(document));
+          this.lightboxes.set(document, dismiss);
+        });
       }
     );
+  }
+
+  onunload() {
+    for (const dismiss of this.lightboxes.values()) dismiss();
   }
 };
 
