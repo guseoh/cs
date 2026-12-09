@@ -127,6 +127,31 @@ class ReadmeBuildTest(unittest.TestCase):
         self.assertEqual(generated, build.generated_readme(self.root))
         self.assertFalse(build.write_if_changed(self.readme, generated))
 
+    def test_manual_readme_preserved_and_sources_still_validated(self):
+        config = self.root / "scripts/atlas/config.yml"
+        config.write_bytes(b"readme_mode: manual\n" + config.read_bytes())
+        manual = "# CS\n\n## Database\n\n- [Article](https://example.net/a) — summary\n".encode()
+        self.readme.write_bytes(manual)
+        self.assertEqual(build.generated_readme(self.root), manual)
+        self.assertFalse(build.write_if_changed(self.readme, build.generated_readme(self.root)))
+        graph, urls, errors, _ = validate.analyze(self.root)
+        self.assertEqual(errors, [])
+        self.assertIn("https://example.net/a", urls)
+        self.assertFalse(any(n.get("href") == "https://example.net/a" for n in graph["nodes"]))
+        self.note("Study/duplicate.md", "KN-0001", "Duplicate")
+        with self.assertRaisesRegex(ValueError, "Duplicate atlas_id"):
+            build.generated_readme(self.root)
+        self.assertEqual(self.readme.read_bytes(), manual)
+
+    def test_manual_readme_rejects_markers_and_invalid_links(self):
+        config = self.root / "scripts/atlas/config.yml"
+        config.write_bytes(b"readme_mode: manual\n" + config.read_bytes())
+        with self.assertRaisesRegex(ValueError, "markers"):
+            build.generated_readme(self.root)
+        self.readme.write_text("# CS\n\n[Missing](missing.md)\n", encoding="utf-8")
+        _, _, errors, _ = validate.analyze(self.root)
+        self.assertTrue(any("README.md:" in error and "missing target" in error for error in errors))
+
     def test_rejects_duplicate_ids_and_canonical_links(self):
         self.note("Study/duplicate.md", "KN-0001", "Duplicate")
         with self.assertRaisesRegex(ValueError, "Duplicate atlas_id"):
