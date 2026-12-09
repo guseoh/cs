@@ -20,3 +20,6 @@ Thumbs.db
 # PDF Plus manual settings snapshots (recoverable from Git history)
 .obsidian/plugins/pdf-plus/data.json.backup
 .obsidian/plugins/pdf-plus/data.json.before-fix
+
+# Python CLI caches (not Vault knowledge)
+/scripts/**/__pycache__/
