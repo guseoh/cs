@@ -28,6 +28,11 @@ on:
       - "scripts/test_atlas.py"
       - ".github/workflows/atlas-*.yml"
   workflow_dispatch:
+    inputs:
+      full_regression:
+        description: Also validate existing Wiki, Daily Tech and custom plugins
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -39,6 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
@@ -50,3 +56,43 @@ jobs:
         run: python scripts/atlas/validate.py --check
       - name: Test Atlas generation and snapshot safety
         run: python -m unittest discover -s scripts -p 'test_atlas.py' -v
+      - name: Determine whether existing subsystems need regression testing
+        id: regression
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FULL_REGRESSION: ${{ inputs.full_regression }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$FULL_REGRESSION" == "true" ]]; then
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          elif [[ "$EVENT_NAME" == "pull_request" ]]; then
+            git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/atlas-changes.txt"
+            if grep -Eq '^(scripts/atlas/|scripts/test_atlas\.py$|\.github/workflows/atlas-)' "$RUNNER_TEMP/atlas-changes.txt"; then
+              echo 'run=true' >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - name: Existing Wiki and Daily Tech regression
+        if: steps.regression.outputs.run == 'true'
+        run: |
+          python scripts/wiki_validate.py
+          python scripts/wiki_query.py evaluate
+          python -m unittest discover -s scripts -p 'test_wiki_*.py' -v
+          python scripts/validate_daily_tech.py
+          python -m unittest scripts/test_daily_tech.py scripts/test_daily_tech_preflight.py scripts/test_daily_tech_index.py -v
+          node "References/Tech Articles/Dashboard/view.test.cjs"
+      - name: Existing custom plugin regression
+        if: steps.regression.outputs.run == 'true'
+        run: |
+          node --check .obsidian/plugins/image-grid/main.js
+          node --test scripts/test_image_grid.cjs
+          node --check .obsidian/plugins/auto-svg-attachments/main.js
+          google-chrome --headless --no-sandbox --disable-gpu --disable-background-networking --dump-dom "file://$PWD/scripts/test_auto_svg_attachments.html" > "$RUNNER_TEMP/svg-test.html"
+          sed -n '/<pre id="result"/,/<\/pre>/p' "$RUNNER_TEMP/svg-test.html"
+          grep -q 'id="result" data-status="pass"' "$RUNNER_TEMP/svg-test.html"
+          node --check .obsidian/plugins/editing-toolbar/main.js
+      - name: Generated file footprint
+        run: |
+          wc -c README.md scripts/atlas/blog-index.json scripts/atlas/knowledge-graph.json
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
