@@ -15,7 +15,7 @@ class Element {
     this.style = {};
     this.listeners = {};
   }
-  createEl(tag, options) { const el = new Element(tag, options); this.children.push(el); el.parentElement = this; return el; }
+  createEl(tag, options) { const el = new Element(tag, options); this.children.push(el); el.parentElement = this; el.ownerDocument = this.ownerDocument; return el; }
   createDiv(options) { return this.createEl("div", options); }
   setAttribute(key, value) { this.attributes[key] = value; }
   getAttribute(key) { return this.attributes[key]; }
@@ -26,31 +26,53 @@ class Element {
 }
 class TFile { constructor(name) { this.name = name; } }
 class Plugin {
+  registerEvent() {}
   registerMarkdownCodeBlockProcessor(name, processor) { this.name = name; this.processor = processor; }
 }
-function harness() {
+function makeDocument() {
   const document = {
-    body: new Element("body"), listeners: {},
-    createElement: tag => new Element(tag),
-    addEventListener(event, fn) { this.listeners[event] = fn; },
-    removeEventListener(event) { delete this.listeners[event]; }
+    body: new Element("body"),
+    createElement(tag) {
+      const element = new Element(tag);
+      element.ownerDocument = this;
+      return element;
+    },
+    keydown: new Set(),
+    addEventListener(event, handler) {
+      assert.equal(event, "keydown");
+      this.keydown.add(handler);
+    },
+    removeEventListener(event, handler) {
+      assert.equal(event, "keydown");
+      this.keydown.delete(handler);
+    },
+    pressEscape() {
+      for (const handler of [...this.keydown]) handler({ key: "Escape" });
+    }
   };
+  document.body.ownerDocument = document;
+  return document;
+}
+function harness() {
+  const document = makeDocument();
   const source = fs.readFileSync(path.join(__dirname, "../.obsidian/plugins/image-grid/main.js"), "utf8");
   const context = { module: { exports: {} }, require: name => { assert.equal(name, "obsidian"); return { Plugin, TFile }; }, document, console: { warn() {} } };
   vm.runInNewContext(source, context);
   const plugin = new context.module.exports.default();
+  const workspaceEvents = {};
   plugin.app = {
+    workspace: { on(event, handler) { workspaceEvents[event] = handler; } },
     metadataCache: { getFirstLinkpathDest: name => name === "missing.svg" ? null : new TFile(name) },
     vault: { getResourcePath: file => "app://vault/" + file.name }
   };
   plugin.onload();
   assert.equal(plugin.name, "image-grid");
-  function render(source) {
-    const root = new Element();
+  function render(source, ownerDocument = document) {
+    const root = ownerDocument.createElement("div");
     plugin.processor(source, root, { sourcePath: "Study/test.md" });
     return root.children[0];
   }
-  return { render, document };
+  return { render, document, plugin, workspaceEvents };
 }
 test("legacy size and bare image never expose a path caption", () => {
   const { render } = harness();
@@ -97,6 +119,63 @@ test("lightbox still opens and closes with Escape", () => {
   assert.equal(overlay.cls, "image-grid-lightbox");
   assert.equal(overlay.children[0].attributes.alt, "설명");
   assert.equal(overlay.children[0].attributes.src, "app://vault/a.svg");
-  document.listeners.keydown({ key: "Escape" });
+  document.pressEscape();
+  assert.equal(document.keydown.size, 0);
   assert.equal(document.body.children.length, 0);
+});
+
+
+test("lightbox removes its Escape listener every time the backdrop closes it", () => {
+  const { render, document } = harness();
+  const cell = render("![[a.svg]]").children[0];
+  for (let index = 0; index < 3; index++) {
+    cell.listeners.click();
+    const overlay = document.body.children[0];
+    assert.equal(document.keydown.size, 1);
+    overlay.listeners.click({ target: overlay.children[0] });
+    assert.equal(document.keydown.size, 1);
+    overlay.listeners.click({ target: overlay });
+    assert.equal(document.body.children.length, 0);
+    assert.equal(document.keydown.size, 0);
+  }
+});
+
+test("a pop-out owns its lightbox and Escape leaves the main window alone", () => {
+  const { render, document } = harness();
+  const popout = makeDocument();
+  render("![[a.svg]]").children[0].listeners.click();
+  render("![[b.svg]]", popout).children[0].listeners.click();
+  assert.equal(popout.body.children.length, 1);
+  assert.equal(document.body.children.length, 1);
+  popout.pressEscape();
+  assert.equal(popout.keydown.size, 0);
+  assert.equal(document.keydown.size, 1);
+});
+
+test("opening another image replaces the current lightbox and unload cleans every window", () => {
+  const { render, document, plugin } = harness();
+  const popout = makeDocument();
+  const main = render("![[a.svg]]\n![[b.svg]]");
+  main.children[0].listeners.click();
+  main.children[1].listeners.click();
+  render("![[c.svg]]", popout).children[0].listeners.click();
+  assert.equal(document.body.children.length, 1);
+  assert.equal(document.body.children[0].children[0].attributes.src, "app://vault/b.svg");
+  plugin.onunload();
+  for (const windowDocument of [document, popout]) {
+    assert.equal(windowDocument.body.children.length, 0);
+    assert.equal(windowDocument.keydown.size, 0);
+  }
+});
+
+test("closing a pop-out removes its overlay and listener without affecting the main window", () => {
+  const { render, document, workspaceEvents } = harness();
+  const popout = makeDocument();
+  render("![[a.svg]]").children[0].listeners.click();
+  render("![[b.svg]]", popout).children[0].listeners.click();
+  workspaceEvents["window-close"](null, { document: popout });
+  assert.equal(popout.body.children.length, 0);
+  assert.equal(popout.keydown.size, 0);
+  assert.equal(document.body.children.length, 1);
+  assert.equal(document.keydown.size, 1);
 });

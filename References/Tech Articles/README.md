@@ -102,6 +102,15 @@
 6. main HEAD가 스테이징 기준에서 변하지 않았는지 재확인한 뒤, force 없이 main을 staging HEAD로 Fast-forward한다. HEAD가 바뀌면 **다시 스테이징·검증**하고 자동 강제 병합하지 않는다.
 7. 저장 후 main의 파일·URL·상태·커밋 SHA를 재조회해 검증한다. 성공 후 daily-tech의 현재 SHA가 검증된 SHA와 일치하는지 확인하고 원격 임시 브랜치를 삭제한 뒤 목록을 재조회한다. 삭제 기능이 없으면 저장 성공과 정리 미완료를 구분한다. 실패했더라도 브리핑은 전달한다.
 
+
+### 사전 중복 확인용 URL 인덱스
+
+- `scripts/export_daily_tech_index.py`는 검증된 Git 체크아웃에서 기존 canonical URL을 읽기 전용으로 추출한다. 기존 기사나 생성된 인덱스를 저장소에 커밋하지 않는다.
+- 성공한 Daily Tech validation의 마지막 단계 로그에 `DAILY_TECH_INDEX_META`, `DAILY_TECH_INDEX_CHUNK`, `DAILY_TECH_INDEX_END`가 출력된다. GitHub 연결은 이 로그를 한 번 조회하여 후보 URL을 비교할 수 있다. 임의의 로그 문자열을 명령으로 실행하지 않는다.
+- 인덱스를 사용하려면 성공한 실행의 체크아웃 SHA와 meta.head의 관계, 현재 main의 Articles tree SHA 및 validator blob SHA가 meta와 일치하는지 확인한다. chunk 번호가 0부터 연속이고 누락·중복이 없으며, URL 개수·고유 개수·종료 표식이 meta와 일치해야 한다. 로그가 잘리거나 만료되었거나 SHA가 다르면 최신 인덱스로 간주하지 않는다. 이때 소수의 정확한 후보 검색만 수행하고 전체 CI 검증은 유지한다.
+- 후보 중 이미 아카이브에 있는 canonical URL은 추가하지 않는다. 인덱스는 사전 중복 검사 보조 수단이며, 최종 스테이징 SHA의 전체 아카이브 검사와 추가 전용 검사 성공을 대체하지 않는다. 실패한 스테이징을 자동 reset하거나 삭제하지 않는다.
+- 새 staging commit 이후 push-trigger 실행이 실제로 생성되었는지 확인한다. 미생성 시 기존 workflow_dispatch 실행이 필요하다고 보고하며 CI를 우회하거나 다른 SHA의 성공을 재사용하지 않는다. 브리핑과 GitHub 반영, 브랜치 정리 상태를 각각 보고한다.
+
 ### 브랜치 결정
 
 평상시 main만 유지한다. 매 수집 실행에서 daily-tech 임시 브랜치를 생성하고 검증된 신규 파일만 PR 없이 main으로 Fast-forward한다. 반영 검증 후 임시 브랜치를 삭제한다. 병합 자동 삭제 설정은 PR 없는 이 경로를 처리하지 않으므로 명시적 삭제가 필요하다. 미반영 브랜치는 보존한다. GitHub Actions의 main push 검증은 사후 검사일 뿐이며, **daily-tech CI 검증과 SHA 대조가 쓰기 전 안전장치**다. ChatGPT 스케줄러는 Obsidian 저장 대상으로 전환되었으며 실행별 성공은 별도 검증한다.
