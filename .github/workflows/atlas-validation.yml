@@ -8,6 +8,8 @@ on:
       - "Project/**/*.md"
       - "Research/**/*.md"
       - "References/Curated/**"
+      - "Attachments/**"
+      - "Excalidraw/**"
       - "scripts/atlas/**"
       - "scripts/test_atlas.py"
       - ".github/workflows/atlas-validation.yml"
@@ -27,8 +29,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the repository's YAML parser
-        run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.3 markdown-it-py==3.0.0 mdurl==0.1.2
       - name: Check generated index
         run: python scripts/atlas/build.py --check
+      - name: Generate graph for review
+        run: |
+          python scripts/atlas/validate.py
+          cat scripts/atlas/knowledge-graph.json
       - name: Test Atlas generation and snapshot safety
         run: python -m unittest discover -s scripts -p 'test_atlas.py' -v
