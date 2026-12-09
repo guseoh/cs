@@ -115,6 +115,8 @@ class ReadmeBuildTest(unittest.TestCase):
         self.assertTrue(generated.startswith("운영 안내\r\n\r\n<!-- ATLAS:START -->\r\n".encode()))
         self.assertTrue(generated.endswith("<!-- ATLAS:END -->\r\n\r\n운영 문서\r\n".encode()))
         rendered = generated.decode()
+        self.assertIn("\r\n### 데이터베이스\r\n", rendered)
+        self.assertIn("\r\n#### 스키마\r\n", rendered)
         self.assertIn(r"[클래스 \[예시\]](Study/%EA%B0%80%20%2B%20%EB%82%98.md)", rendered)
         self.assertIn("https://example.org/guide?view=full#intro", rendered)
         self.assertLess(rendered.index("Study/"), rendered.index(blog.BLOG_ORIGIN))

@@ -198,9 +198,9 @@ def render_index(root):
         populated = [topic for topic in entry["topics"] if (category, topic) in groups]
         if not populated:
             continue
-        lines.extend(("", f"## {entry['title']}"))
+        lines.extend(("", f"### {entry['title']}"))
         for topic in populated:
-            lines.extend(("", f"### {entry['topics'][topic]}", "", *groups[(category, topic)]))
+            lines.extend(("", f"#### {entry['topics'][topic]}", "", *groups[(category, topic)]))
     if unmapped:
         print(f"Atlas skipped unmapped blog categories: {', '.join(sorted(unmapped))}", file=sys.stderr)
     return lines
