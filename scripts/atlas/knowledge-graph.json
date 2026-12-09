@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {
+      "id": "blog:https://guseoh.github.io/blog/db/flyway/flyway/",
+      "kind": "blog",
+      "title": "Flyway는 데이터베이스 변경을 어떻게 관리할까?",
+      "href": "https://guseoh.github.io/blog/db/flyway/flyway/"
+    },
+    {
+      "id": "blog:https://guseoh.github.io/blog/jpa/persistence-context/",
+      "kind": "blog",
+      "title": "JPA 영속성 컨텍스트: 엔티티는 어떻게 관리될까?",
+      "href": "https://guseoh.github.io/blog/jpa/persistence-context/"
+    },
+    {
+      "id": "blog:https://guseoh.github.io/blog/jpa/relationship-mapping/",
+      "kind": "blog",
+      "title": "JPA 연관관계 매핑: 객체 참조와 외래 키",
+      "href": "https://guseoh.github.io/blog/jpa/relationship-mapping/"
+    },
+    {
+      "id": "blog:https://guseoh.github.io/blog/security/basic1/",
+      "kind": "blog",
+      "title": "인증과 인가는 무엇일까?",
+      "href": "https://guseoh.github.io/blog/security/basic1/"
+    },
+    {
+      "id": "blog:https://guseoh.github.io/blog/security/basic2/",
+      "kind": "blog",
+      "title": "쿠키와 세션 기반 인증은 어떻게 동작할까?",
+      "href": "https://guseoh.github.io/blog/security/basic2/"
+    },
+    {
+      "id": "blog:https://guseoh.github.io/blog/security/basic3/",
+      "kind": "blog",
+      "title": "Spring Security는 무엇을 해결할까?",
+      "href": "https://guseoh.github.io/blog/security/basic3/"
+    },
+    {
+      "id": "note:KN-0001",
+      "kind": "note",
+      "title": "클래스와 데이터",
+      "href": "Study/Java/1-1%20%ED%81%B4%EB%9E%98%EC%8A%A4%EC%99%80%20%EB%8D%B0%EC%9D%B4%ED%84%B0.md"
+    },
+    {
+      "id": "note:KN-0002",
+      "kind": "note",
+      "title": "DBMS와 관계형 데이터베이스",
+      "href": "Study/Database/%EC%9E%85%EB%AC%B8/1.%20DBMS%EC%99%80%20%EA%B4%80%EA%B3%84%ED%98%95%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4.md"
+    },
+    {
+      "id": "note:KN-0003",
+      "kind": "note",
+      "title": "데이터베이스 사용과 SQL의 역할",
+      "href": "Study/Database/%EC%9E%85%EB%AC%B8/2.%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%EB%A5%BC%20%EC%8B%A4%EC%A0%9C%EB%A1%9C%20%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0%20%2B%20SQL%EC%9D%98%20%EC%97%AD%ED%95%A0.md"
+    },
+    {
+      "id": "note:KN-0004",
+      "kind": "note",
+      "title": "요청은 어떻게 Spring Boot까지 가는가",
+      "href": "Study/Infra/Nginx/2.%20%EC%9A%94%EC%B2%AD%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20Spring%20Boot%EA%B9%8C%EC%A7%80%20%EA%B0%80%EB%8A%94%EA%B0%80.md"
+    },
+    {
+      "id": "note:KN-0005",
+      "kind": "note",
+      "title": "성능 엔지니어링과 기준선",
+      "href": "Study/Performance/01.%20%EC%84%B1%EB%8A%A5%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81%EA%B3%BC%20%EA%B8%B0%EC%A4%80%EC%84%A0.md"
+    },
+    {
+      "id": "note:KN-0006",
+      "kind": "note",
+      "title": "응답 시간 백분위와 꼬리 지연",
+      "href": "Study/Performance/07.%20Latency%20Percentile%EA%B3%BC%20Tail%20Latency.md"
+    },
+    {
+      "id": "resource:https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html",
+      "kind": "resource",
+      "title": "Java Language Specification §8 — 클래스",
+      "href": "https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html"
+    },
+    {
+      "id": "resource:https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations",
+      "kind": "resource",
+      "title": "Flyway — 버전 관리 마이그레이션",
+      "href": "https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations"
+    },
+    {
+      "id": "resource:https://github.com/guseoh/csforge/tree/main/backend/src/main/resources/db/migration",
+      "kind": "resource",
+      "title": "CSForge — 마이그레이션 구현 (저장소)",
+      "href": "https://github.com/guseoh/csforge/tree/main/backend/src/main/resources/db/migration"
+    },
+    {
+      "id": "resource:https://github.com/openjdk/jmh",
+      "kind": "resource",
+      "title": "OpenJDK JMH — Java 벤치마크 실험 도구 (저장소)",
+      "href": "https://github.com/openjdk/jmh"
+    },
+    {
+      "id": "resource:https://jakarta.ee/specifications/persistence/3.2/",
+      "kind": "resource",
+      "title": "Jakarta Persistence 3.2 명세",
+      "href": "https://jakarta.ee/specifications/persistence/3.2/"
+    },
+    {
+      "id": "resource:https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+      "kind": "resource",
+      "title": "NGINX — HTTP Proxy Module",
+      "href": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+    },
+    {
+      "id": "resource:https://prometheus.io/docs/practices/histograms/",
+      "kind": "resource",
+      "title": "Prometheus — 히스토그램과 요약",
+      "href": "https://prometheus.io/docs/practices/histograms/"
+    },
+    {
+      "id": "resource:https://www.postgresql.org/docs/16/tutorial-concepts.html",
+      "kind": "resource",
+      "title": "PostgreSQL — 관계형 데이터베이스 개념",
+      "href": "https://www.postgresql.org/docs/16/tutorial-concepts.html"
+    },
+    {
+      "id": "topic:backend-engineering/reverse-proxy",
+      "kind": "topic",
+      "title": "리버스 프록시"
+    },
+    {
+      "id": "topic:database/relational-model",
+      "kind": "topic",
+      "title": "관계형 데이터베이스와 SQL"
+    },
+    {
+      "id": "topic:database/schema-migrations",
+      "kind": "topic",
+      "title": "스키마 마이그레이션"
+    },
+    {
+      "id": "topic:java/classes-objects",
+      "kind": "topic",
+      "title": "클래스와 객체"
+    },
+    {
+      "id": "topic:jpa/orm",
+      "kind": "topic",
+      "title": "ORM과 엔티티 관리"
+    },
+    {
+      "id": "topic:performance/measurement",
+      "kind": "topic",
+      "title": "기준선과 지연 시간"
+    },
+    {
+      "id": "topic:spring-security/authentication-authorization",
+      "kind": "topic",
+      "title": "인증·인가와 세션"
+    }
+  ],
+  "edges": [
+    {
+      "from": "blog:https://guseoh.github.io/blog/db/flyway/flyway/",
+      "to": "topic:database/schema-migrations",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "scripts/atlas/blog-index.json"
+        }
+      ]
+    },
+    {
+      "from": "blog:https://guseoh.github.io/blog/jpa/persistence-context/",
+      "to": "topic:jpa/orm",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "scripts/atlas/blog-index.json"
+        }
+      ]
+    },
+    {
+      "from": "blog:https://guseoh.github.io/blog/jpa/relationship-mapping/",
+      "to": "topic:jpa/orm",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "scripts/atlas/blog-index.json"
+        }
+      ]
+    },
+    {
+      "from": "blog:https://guseoh.github.io/blog/security/basic1/",
+      "to": "topic:spring-security/authentication-authorization",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "scripts/atlas/blog-index.json"
+        }
+      ]
+    },
+    {
+      "from": "blog:https://guseoh.github.io/blog/security/basic2/",
+      "to": "topic:spring-security/authentication-authorization",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "scripts/atlas/blog-index.json"
+        }
+      ]
+    },
+    {
+      "from": "blog:https://guseoh.github.io/blog/security/basic3/",
+      "to": "topic:spring-security/authentication-authorization",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "scripts/atlas/blog-index.json"
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0001",
+      "to": "topic:java/classes-objects",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "Study/Java/1-1 클래스와 데이터.md"
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0002",
+      "to": "resource:https://www.postgresql.org/docs/16/tutorial-concepts.html",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "Study/Database/입문/1. DBMS와 관계형 데이터베이스.md",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0002",
+      "to": "topic:database/relational-model",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "Study/Database/입문/1. DBMS와 관계형 데이터베이스.md"
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0003",
+      "to": "topic:database/relational-model",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "Study/Database/입문/2. 데이터베이스를 실제로 사용하기 + SQL의 역할.md"
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0004",
+      "to": "topic:backend-engineering/reverse-proxy",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "Study/Infra/Nginx/2. 요청은 어떻게 Spring Boot까지 가는가.md"
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0005",
+      "to": "note:KN-0006",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "Study/Performance/01. 성능 엔지니어링과 기준선.md",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0005",
+      "to": "topic:performance/measurement",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "Study/Performance/01. 성능 엔지니어링과 기준선.md"
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0006",
+      "to": "resource:https://prometheus.io/docs/practices/histograms/",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "Study/Performance/07. Latency Percentile과 Tail Latency.md",
+          "line": 456
+        }
+      ]
+    },
+    {
+      "from": "note:KN-0006",
+      "to": "topic:performance/measurement",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "Study/Performance/07. Latency Percentile과 Tail Latency.md"
+        }
+      ]
+    },
+    {
+      "from": "resource:https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html",
+      "to": "topic:java/classes-objects",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "References/Curated/java.md"
+        }
+      ]
+    },
+    {
+      "from": "resource:https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations",
+      "to": "topic:database/schema-migrations",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "References/Curated/database.md"
+        }
+      ]
+    },
+    {
+      "from": "resource:https://github.com/guseoh/csforge/tree/main/backend/src/main/resources/db/migration",
+      "to": "topic:database/schema-migrations",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "References/Curated/database.md"
+        }
+      ]
+    },
+    {
+      "from": "resource:https://github.com/openjdk/jmh",
+      "to": "topic:performance/measurement",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "References/Curated/performance.md"
+        }
+      ]
+    },
+    {
+      "from": "resource:https://jakarta.ee/specifications/persistence/3.2/",
+      "to": "topic:jpa/orm",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "References/Curated/jpa.md"
+        }
+      ]
+    },
+    {
+      "from": "resource:https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+      "to": "topic:backend-engineering/reverse-proxy",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "References/Curated/backend-engineering.md"
+        }
+      ]
+    },
+    {
+      "from": "resource:https://prometheus.io/docs/practices/histograms/",
+      "to": "topic:performance/measurement",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "References/Curated/performance.md"
+        }
+      ]
+    },
+    {
+      "from": "resource:https://www.postgresql.org/docs/16/tutorial-concepts.html",
+      "to": "topic:database/relational-model",
+      "type": "belongs_to",
+      "evidence": [
+        {
+          "path": "References/Curated/database.md"
+        }
+      ]
+    }
+  ]
+}

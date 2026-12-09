@@ -1,5 +1,66 @@
 # CS 학습 및 프로젝트 지식 저장소
 
+소프트웨어를 공부하고 실험하며 남긴 기록이다. 학습 노트, 블로그, 기술 문서와 구현 저장소를 주제별로 찾아볼 수 있다.
+
+<!-- ATLAS:START -->
+
+## Java
+
+### 클래스와 객체
+
+- [클래스와 데이터](Study/Java/1-1%20%ED%81%B4%EB%9E%98%EC%8A%A4%EC%99%80%20%EB%8D%B0%EC%9D%B4%ED%84%B0.md)
+- [Java Language Specification §8 — 클래스](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html)
+
+## 데이터베이스
+
+### 관계형 데이터베이스와 SQL
+
+- [DBMS와 관계형 데이터베이스](Study/Database/%EC%9E%85%EB%AC%B8/1.%20DBMS%EC%99%80%20%EA%B4%80%EA%B3%84%ED%98%95%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4.md)
+- [데이터베이스 사용과 SQL의 역할](Study/Database/%EC%9E%85%EB%AC%B8/2.%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%EB%A5%BC%20%EC%8B%A4%EC%A0%9C%EB%A1%9C%20%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0%20%2B%20SQL%EC%9D%98%20%EC%97%AD%ED%95%A0.md)
+- [PostgreSQL — 관계형 데이터베이스 개념](https://www.postgresql.org/docs/16/tutorial-concepts.html)
+
+### 스키마 마이그레이션
+
+- [Flyway는 데이터베이스 변경을 어떻게 관리할까? (블로그)](https://guseoh.github.io/blog/db/flyway/flyway/)
+- [Flyway — 버전 관리 마이그레이션](https://documentation.red-gate.com/flyway/flyway-concepts/migrations/versioned-migrations)
+- [CSForge — 마이그레이션 구현 (저장소)](https://github.com/guseoh/csforge/tree/main/backend/src/main/resources/db/migration)
+
+## JPA
+
+### ORM과 엔티티 관리
+
+- [JPA 영속성 컨텍스트: 엔티티는 어떻게 관리될까? (블로그)](https://guseoh.github.io/blog/jpa/persistence-context/)
+- [JPA 연관관계 매핑: 객체 참조와 외래 키 (블로그)](https://guseoh.github.io/blog/jpa/relationship-mapping/)
+- [Jakarta Persistence 3.2 명세](https://jakarta.ee/specifications/persistence/3.2/)
+
+## 백엔드 엔지니어링
+
+### 리버스 프록시
+
+- [요청은 어떻게 Spring Boot까지 가는가](Study/Infra/Nginx/2.%20%EC%9A%94%EC%B2%AD%EC%9D%80%20%EC%96%B4%EB%96%BB%EA%B2%8C%20Spring%20Boot%EA%B9%8C%EC%A7%80%20%EA%B0%80%EB%8A%94%EA%B0%80.md)
+- [NGINX — HTTP Proxy Module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
+
+## Spring Security
+
+### 인증·인가와 세션
+
+- [쿠키와 세션 기반 인증은 어떻게 동작할까? (블로그)](https://guseoh.github.io/blog/security/basic2/)
+- [Spring Security는 무엇을 해결할까? (블로그)](https://guseoh.github.io/blog/security/basic3/)
+- [인증과 인가는 무엇일까? (블로그)](https://guseoh.github.io/blog/security/basic1/)
+
+## 성능 엔지니어링
+
+### 기준선과 지연 시간
+
+- [성능 엔지니어링과 기준선](Study/Performance/01.%20%EC%84%B1%EB%8A%A5%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81%EA%B3%BC%20%EA%B8%B0%EC%A4%80%EC%84%A0.md)
+- [응답 시간 백분위와 꼬리 지연](Study/Performance/07.%20Latency%20Percentile%EA%B3%BC%20Tail%20Latency.md)
+- [Prometheus — 히스토그램과 요약](https://prometheus.io/docs/practices/histograms/)
+- [OpenJDK JMH — Java 벤치마크 실험 도구 (저장소)](https://github.com/openjdk/jmh)
+
+<!-- ATLAS:END -->
+
+## 저장소 운영
+
 Obsidian Vault와 AI 공통 장기 기억을 함께 관리하는 Markdown 중심 저장소다.
 
 | 경로 | 역할 |
@@ -19,3 +80,5 @@ Obsidian Vault와 AI 공통 장기 기억을 함께 관리하는 Markdown 중심
 - 로컬 Vault: [동기화·백업 및 초기 화면 진단](.github/OBSIDIAN_SYNC.md).
 
 기존 노트 경로 및 링크를 보존한다. Wiki는 원본 프로젝트의 코드나 학습 노트를 대체하지 않는다. 기기별 workspace 상태와 캐시는 공유하지 않는다.
+
+- Atlas: [지식 인덱스 등록 및 운영](scripts/atlas/README.md).
