@@ -1,0 +1,74 @@
+[
+  {
+    "title": "JPA 영속성 컨텍스트: 엔티티는 어떻게 관리될까?",
+    "url": "/blog/jpa/persistence-context/",
+    "date": "2026-08-20",
+    "category": "jpa",
+    "categoryName": "JPA",
+    "tags": [
+      "Persistence Context",
+      "EntityManager",
+      "Hibernate"
+    ]
+  },
+  {
+    "title": "JPA 연관관계 매핑: 객체 참조와 외래 키",
+    "url": "/blog/jpa/relationship-mapping/",
+    "date": "2026-08-20",
+    "category": "jpa",
+    "categoryName": "JPA",
+    "tags": [
+      "Hibernate",
+      "Association Mapping",
+      "ManyToOne"
+    ]
+  },
+  {
+    "title": "쿠키와 세션 기반 인증은 어떻게 동작할까?",
+    "url": "/blog/security/basic2/",
+    "date": "2026-08-05",
+    "category": "spring-security",
+    "categoryName": "Spring Security",
+    "series": "spring-security-basics",
+    "tags": [
+      "Cookie",
+      "Session"
+    ]
+  },
+  {
+    "title": "Spring Security는 무엇을 해결할까?",
+    "url": "/blog/security/basic3/",
+    "date": "2026-08-05",
+    "category": "spring-security",
+    "categoryName": "Spring Security",
+    "series": "spring-security-basics",
+    "tags": [
+      "Authentication",
+      "Authorization"
+    ]
+  },
+  {
+    "title": "인증과 인가는 무엇일까?",
+    "url": "/blog/security/basic1/",
+    "date": "2026-08-04",
+    "category": "spring-security",
+    "categoryName": "Spring Security",
+    "series": "spring-security-basics",
+    "tags": [
+      "Authentication",
+      "Authorization"
+    ]
+  },
+  {
+    "title": "Flyway는 데이터베이스 변경을 어떻게 관리할까?",
+    "url": "/blog/db/flyway/flyway/",
+    "date": "2026-06-17",
+    "category": "db",
+    "categoryName": "DB",
+    "tags": [
+      "Spring Boot",
+      "Flyway",
+      "Database Migration"
+    ]
+  }
+]
