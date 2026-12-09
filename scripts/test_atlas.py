@@ -161,5 +161,76 @@ class ReadmeBuildTest(unittest.TestCase):
         self.assertIn("new-category", "".join(str(c) for c in stderr.write.call_args_list))
 
 
+
+from scripts.atlas import validate, external
+
+
+class IntegrityTest(ReadmeBuildTest):
+    def test_relationships_and_link_resolution(self):
+        self.note("Study/second.md", "KN-0002", "Second")
+        self.write("Attachments/diagram.svg", "<svg/>")
+        path = self.root / "Study/가 + 나.md"
+        with path.open("a", encoding="utf-8") as f:
+            f.write("\n[[second|alias]] ![[diagram.svg|350]]\n\n[ref][r]\n\n[r]: second.md\n\n"
+                    "~~~image-grid\n![[diagram.svg|350]]\n~~~\n\n"
+                    "\x60[[missing]]\x60\n\n~~~md\n[[missing]]\n~~~\n\n<!-- [[missing]] -->\n")
+        graph, _, errors, _ = validate.analyze(self.root)
+        self.assertEqual(errors, [])
+        refs = [e for e in graph["edges"] if e["type"] == "references"]
+        self.assertEqual(len(refs), 1)
+        self.assertEqual(refs[0]["to"], "note:KN-0002")
+        self.assertGreaterEqual(len(refs[0]["evidence"]), 2)
+        self.assertEqual(validate.graph_bytes(graph), validate.graph_bytes(validate.analyze(self.root)[0]))
+
+    def test_ambiguous_missing_case_and_traversal(self):
+        self.write("Study/a/same.md", "# Title\n")
+        self.write("Study/b/same.md", "# Title\n")
+        resolver = validate.Resolver(self.root)
+        for kind, target in (("wiki", "same"), ("markdown", "../../outside"),
+                             ("markdown", "A/same.md"), ("markdown", "missing.md")):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                resolver.resolve("Study/가 + 나.md", kind, target)
+        self.assertEqual(resolver.resolve("Study/가 + 나.md", "wiki", "a/same#Title"), "Study/a/same.md")
+
+    def test_heading_and_block(self):
+        self.write("Study/head.md", "# Hello world\n\n# Hello world\n\ntext ^block-id\n")
+        resolver = validate.Resolver(self.root)
+        for kind, target in (("wiki", "head#Hello world"), ("markdown", "head.md#hello-world-1"),
+                             ("wiki", "head#^block-id")):
+            self.assertEqual(resolver.resolve("Study/가 + 나.md", kind, target), "Study/head.md")
+        with self.assertRaises(ValueError):
+            resolver.resolve("Study/가 + 나.md", "markdown", "head.md#missing")
+
+    def test_duplicates_are_warnings(self):
+        self.note("Study/duplicate.md", "KN-0002", "클래스 [예시]")
+        _, _, errors, warnings = validate.analyze(self.root)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("duplicate title" in w for w in warnings))
+        self.assertTrue(any("duplicate body" in w for w in warnings))
+
+
+class ExternalSafetyTest(unittest.TestCase):
+    def test_private_dns_and_sensitive_query_rejected(self):
+        with patch.object(external.socket, "getaddrinfo", return_value=[(2, 1, 6, "", ("127.0.0.1", 443))]):
+            with self.assertRaises(ValueError):
+                external.target("https://example.org/")
+        with self.assertRaises(ValueError):
+            external.target("https://example.org/?token=secret")
+
+    def test_broken_requires_repeat_and_redacts_query(self):
+        with patch.object(external, "follow", side_effect=[(404, False), (200, False)]), patch.object(external.time, "sleep"):
+            self.assertEqual(external.check("https://example.org/"), ("healthy", 200))
+        with patch.object(external, "follow", side_effect=[(404, False), (410, False)]), patch.object(external.time, "sleep"):
+            self.assertEqual(external.check("https://example.org/"), ("broken", 410))
+        with patch.object(external, "check", return_value=("restricted", 403)):
+            rows = external.report({"https://example.org/a?value=private#x": {("Study/a.md", 2)}})
+        self.assertEqual(rows[0]["url"], "https://example.org/a")
+
+    def test_redirect_is_revalidated(self):
+        with patch.object(external, "request", side_effect=[(302, "http://example.org/")]) as request:
+            self.assertEqual(external.check("https://example.org/"), ("unsafe-or-unsupported", None))
+            self.assertEqual(request.call_count, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
