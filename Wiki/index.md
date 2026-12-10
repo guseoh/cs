@@ -40,6 +40,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHD-0004](decisions/SHD-0004.md) | accepted | 초기 연구 Java 고정 및 교재 학습 독립 운영 | shared |
 | [SHD-0005](decisions/SHD-0005.md) | accepted | 기술 연구 저장소 내부 학습 문서 및 README 주제 색인 | shared |
 | [SHD-0007](decisions/SHD-0007.md) | accepted | FCA 에이전트 구현·사용자 설계 및 연구 운영 방식 | shared |
+| [SHD-0008](decisions/SHD-0008.md) | accepted | 시스템 조사 소프트웨어 패널형 초안 및 데스크톱 지원 범위 | shared |
 | [WIKI-0001](decisions/WIKI-0001.md) | accepted | Separate AI Wiki from Study | llm-wiki |
 | [WIKI-0002](decisions/WIKI-0002.md) | accepted | Existing GitHub Markdown as common source | llm-wiki |
 | [WIKI-0003](decisions/WIKI-0003.md) | accepted | PawCycle AI Project Memory: exhaustive source dispositions and continuous capture | llm-wiki |
