@@ -8,18 +8,18 @@
 
 | Merged (UTC) | PR | Title |
 | --- | --- | --- |
+| 2026-12-07T06:18:47Z | [#369](https://github.com/guseoh/csforge/pull/369) | test(performance): Phase 6 종합 성능 Benchmark 및 ADR 착수 |
+| 2026-12-07T04:29:37Z | [#367](https://github.com/guseoh/csforge/pull/367) | fix(pwa): Phase 5 배포 버전 확인 복구 |
+| 2026-12-07T03:02:57Z | [#365](https://github.com/guseoh/csforge/pull/365) | perf(reader): Phase 4 공개 Concept Hybrid Rendering Pilot |
+| 2026-12-06T10:53:48Z | [#363](https://github.com/guseoh/csforge/pull/363) | perf(api): Phase 3 공개 콘텐츠 Revision과 읽기 정합성 |
+| 2026-12-06T09:55:47Z | [#361](https://github.com/guseoh/csforge/pull/361) | perf(api): 공개 학습 API 조건부 요청과 CDN 격리 검증 |
+| 2026-12-06T08:33:53Z | [#359](https://github.com/guseoh/csforge/pull/359) | perf(frontend): 세션 확인 중 AppShell 먼저 렌더링 |
 | 2026-12-03T19:30:43Z | [#358](https://github.com/guseoh/csforge/pull/358) | release: 시각화 키트 v2·ASCII 도식 0건 달성, 문제 난이도 5단계 개편, 오답 메타인지 릴리즈 |
 | 2026-12-03T19:28:56Z | [#357](https://github.com/guseoh/csforge/pull/357) | feat(viz): 나머지 12개 영역 ASCII 도식 285건 전수 교체 (전체 730개 개념 ASCII 0건 달성) |
 | 2026-12-03T18:56:05Z | [#356](https://github.com/guseoh/csforge/pull/356) | feat(wrongnote): 오답 원인 1클릭 태그·필터 및 반복 오답 개념 재학습 유도 배너 추가 |
 | 2026-12-03T18:27:51Z | [#355](https://github.com/guseoh/csforge/pull/355) | feat(question): 문제 난이도 3단계 → 5단계(Lv.1 입문~Lv.5 실전) 개편 및 3,178문항 재분류 |
 | 2026-12-03T17:36:35Z | [#354](https://github.com/guseoh/csforge/pull/354) | feat(viz): endianness·cache-eviction 시뮬레이터 추가 및 CA·OS ASCII 도식 180건 전수 교체 |
 | 2026-12-03T16:47:35Z | [#353](https://github.com/guseoh/csforge/pull/353) | feat(viz): 선언형 도식 키트 v2 6종, 시맨틱 4색 토큰, binary-hex 시뮬레이터 및 파일럿 교체 |
-| 2026-12-03T12:00:36Z | [#352](https://github.com/guseoh/csforge/pull/352) | release: 2026-12 CSForge UI/UX overhaul, rubric schema, and simulation kit v2 |
-| 2026-12-03T11:58:28Z | [#351](https://github.com/guseoh/csforge/pull/351) | CSForge 2026-12 대규모 리팩토링·개선·확장 |
-| 2026-12-01T07:01:43Z | [#350](https://github.com/guseoh/csforge/pull/350) | CSForge 학습 화면 전반의 UI와 사용성 개선 |
-| 2026-11-27T07:07:56Z | [#349](https://github.com/guseoh/csforge/pull/349) | release: dev → main 반영 (dev 대상 PR 검증 추가, 감사 테스트 설명 정리) |
-| 2026-11-27T06:59:32Z | [#348](https://github.com/guseoh/csforge/pull/348) | test: 영역 감사 테스트 설명의 오래된 개수 표기 정리 |
-| 2026-11-27T06:43:55Z | [#347](https://github.com/guseoh/csforge/pull/347) | ci: dev 대상 PR에서도 Repository Validation 실행 |
 
 ## PawCycle Commerce
 
