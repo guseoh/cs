@@ -226,6 +226,12 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0003](knowledge/SHK-0003.md) | published | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (12월 7일 OMH 및 멀티 에이전트 하네스 확장 벤치마킹 포함) | shared |
 | [SHK-0004](knowledge/SHK-0004.md) | draft | 독립 기술 블로그 글 주제 51개 및 우선 작성 후보 | shared |
 | [SHK-0005](knowledge/SHK-0005.md) | draft | Failure Causality Analyzer — 장애 원인 분석 소프트웨어 연구 후보 및 심층 검토 계획 | shared |
+| [SHK-0006](knowledge/SHK-0006.md) | draft | Software Intelligence Workbench R04 — 영역별 분석 알고리즘 및 연구 설계 | shared |
+| [SHK-0007](knowledge/SHK-0007.md) | draft | Software Intelligence Workbench R05 — 전체 소프트웨어 아키텍처 | shared |
+| [SHK-0008](knowledge/SHK-0008.md) | draft | Software Intelligence Workbench R06 — 통합 워크벤치 UI/UX 상세 설계 | shared |
+| [SHK-0009](knowledge/SHK-0009.md) | draft | Software Intelligence Workbench R07 — 데이터 모델 및 저장소 상세 설계 | shared |
+| [SHK-0010](knowledge/SHK-0010.md) | draft | Software Intelligence Workbench R08 — 개발 로드맵 및 실험·검증 계획 | shared |
+| [SHK-0011](knowledge/SHK-0011.md) | draft | Software Intelligence Workbench R09 — 통합 설계 교정 및 외부 검토 계약 | shared |
 | [GRK-0001](knowledge/GRK-0001.md) | draft | 한국어 개인 블로그·공식 자료·교양서 분야별 읽을거리 후보(매회 검증 필요) | general-reading |
 
 ## Lesson index
