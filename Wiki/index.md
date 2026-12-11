@@ -43,6 +43,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHD-0008](decisions/SHD-0008.md) | accepted | 시스템 조사 소프트웨어 패널형 초안 및 데스크톱 지원 범위 | shared |
 | [SHD-0009](decisions/SHD-0009.md) | accepted | 시스템 조사 소프트웨어 핵심 분석 엔진 Java 선정 | shared |
 | [SHD-0010](decisions/SHD-0010.md) | accepted | 시스템 조사 소프트웨어 Spring Boot 및 JPA 채택 | shared |
+| [SHD-0011](decisions/SHD-0011.md) | accepted | Software Intelligence Workbench 프로젝트 보류 및 설계 이력 보존 | shared |
 | [WIKI-0001](decisions/WIKI-0001.md) | accepted | Separate AI Wiki from Study | llm-wiki |
 | [WIKI-0002](decisions/WIKI-0002.md) | accepted | Existing GitHub Markdown as common source | llm-wiki |
 | [WIKI-0003](decisions/WIKI-0003.md) | accepted | PawCycle AI Project Memory: exhaustive source dispositions and continuous capture | llm-wiki |
@@ -233,6 +234,8 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0010](knowledge/SHK-0010.md) | draft | Software Intelligence Workbench R08 — 개발 로드맵 및 실험·검증 계획 | shared |
 | [SHK-0011](knowledge/SHK-0011.md) | draft | Software Intelligence Workbench R09 — 통합 설계 교정 및 외부 검토 계약 | shared |
 | [SHK-0012](knowledge/SHK-0012.md) | draft | Software Intelligence Workbench R11 — USM v0.2 및 분석 엔진 교정 설계 | shared |
+| [SHK-0013](knowledge/SHK-0013.md) | draft | Software Intelligence Workbench R12 — 아키텍처·저장소·UI/UX 교정 및 보존 설계 | shared |
+| [SHK-0014](knowledge/SHK-0014.md) | draft | Software Intelligence Workbench R13 — 기술 스택·구현 계획 종결 및 재개 계약 | shared |
 | [GRK-0001](knowledge/GRK-0001.md) | draft | 한국어 개인 블로그·공식 자료·교양서 분야별 읽을거리 후보(매회 검증 필요) | general-reading |
 
 ## Lesson index
