@@ -232,6 +232,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0009](knowledge/SHK-0009.md) | draft | Software Intelligence Workbench R07 — 데이터 모델 및 저장소 상세 설계 | shared |
 | [SHK-0010](knowledge/SHK-0010.md) | draft | Software Intelligence Workbench R08 — 개발 로드맵 및 실험·검증 계획 | shared |
 | [SHK-0011](knowledge/SHK-0011.md) | draft | Software Intelligence Workbench R09 — 통합 설계 교정 및 외부 검토 계약 | shared |
+| [SHK-0012](knowledge/SHK-0012.md) | draft | Software Intelligence Workbench R11 — USM v0.2 및 분석 엔진 교정 설계 | shared |
 | [GRK-0001](knowledge/GRK-0001.md) | draft | 한국어 개인 블로그·공식 자료·교양서 분야별 읽을거리 후보(매회 검증 필요) | general-reading |
 
 ## Lesson index
