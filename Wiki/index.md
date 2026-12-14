@@ -81,7 +81,8 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [BLR-0011](decisions/BLR-0011.md) | accepted | Explain project reverse engineering for backend job seekers | backend-learning |
 | [BLR-0022](decisions/BLR-0022.md) | accepted | 설명 품질 유지·범위 제한·질문 기반 심화의 절충안 | backend-learning |
 | [BLR-0024](decisions/BLR-0024.md) | superseded | Spring 전용 학습 범위와 L1·L2·L3 깊이 체계 (이전 통합 결정) | backend-learning |
-| [BLR-0025](decisions/BLR-0025.md) | superseded | Spring 강사형 수업 운영의 이전 결정 (BLR-0026에서 재확정) | backend-learning |\n| [BLR-0026](decisions/BLR-0026.md) | accepted | Spring 커리큘럼 V2 — 8과정·37개 챕터와 강사형 수업 | backend-learning |
+| [BLR-0025](decisions/BLR-0025.md) | superseded | Spring 강사형 수업 운영의 이전 결정 (BLR-0026에서 재확정) | backend-learning 
+| [BLR-0026](decisions/BLR-0026.md) | accepted | Spring 커리큘럼 V2 — 8과정·37개 챕터와 강사형 수업 | backend-learning |
 | [BLR-0023](decisions/BLR-0023.md) | superseded | DevPedia 직접 구현 중심 Spring 학습 (이전 범위) | backend-learning |
 | [BLR-0021](decisions/BLR-0021.md) | superseded | 핵심·구현 우선 개념 학습 및 질문 기반 선택적 심화 | backend-learning |
 | [BLR-0012](decisions/BLR-0012.md) | superseded | Java·Spring 재시작 및 JPA·Security 별도 학습: 핵심 이해와 선택적 정리 | backend-learning |
