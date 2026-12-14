@@ -9,6 +9,7 @@ evidence_level: user-confirmed
 capture_mode: manual
 sources:
   - https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0026.md
+  - https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0027.md
   - https://github.com/guseoh/cs/blob/main/Wiki/knowledge/BLK-0004.md
   - https://github.com/guseoh/cs/blob/main/Wiki/knowledge/BLK-0002.md
   - https://github.com/guseoh/cs/blob/main/Wiki/decisions/BLR-0025.md
@@ -16,7 +17,7 @@ sources:
   - https://docs.spring.io/spring-boot/reference/
 depends_on: []
 supersedes: []
-related_to: [BLR-0026, BLK-0004, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0026, BLR-0027, BLK-0004, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
@@ -60,6 +61,14 @@ ChatGPT는 강사이고 사용자는 학습자다. 강의는 **이론 설명 + �
 - L1 완료: 기능의 목적·사용 조건·주요 API·기본 동작과 완성 코드의 역할을 설명했다.
 - L2 완료: L1을 포함하고 객체 책임·의존 방향·실행 흐름·대표 실패·설계 대안을 설명했다.
 - L3 완료: 별도 내부 분석·대체 구현·실험 결과가 실제로 존재하는 경우에만 표시한다.
+
+## 2026-12-14 — Spring 강의 설명 품질·시각 자료 기준 V3
+
+[BLR-0027](../decisions/BLR-0027.md)에 따라 기존 Spring 강의 지침을 실제 설명 품질을 보장하도록 구체화했다. 강의는 요약 노트가 아닌 문장형 기술 교재를 지향하며, 핵심 개념의 배경·문제·정의·구성·동작·설계 이유를 충분히 연결한다. L1은 축약형 설명이 아니고, L2는 L1 위에 설계·실행 메커니즘·실패 원인·대안을 추가한다.
+
+시각 자료는 김영한 PDF와 Spring 공식 문서뿐 아니라 국내외 기술 블로그·기업 엔지니어링 블로그의 실제 이미지와 도식을 적극적으로 탐색한다. 이미지 출처·페이지·버전·구성 요소·화살표·코드와의 대응을 해설한다. 강의는 이론과 완성된 권장 코드로 완결하며 사용자의 코드 작성·실행·테스트 제출·과제·퀴즈를 요구하지 않는다.
+
+V3 패키지는 /Spring Boot/ Library 폴더에 업로드했다. 8개 Markdown 파일과 README, ZIP 패키지를 포함한다. 실제 ChatGPT 프로젝트 지침란에 01_PROJECT_INSTRUCTIONS.md를 복사하고 기존 프로젝트 소스 파일을 V3로 교체하는 작업은 사용자 UI에서 수행해야 하며, 현재 완료 여부는 확인되지 않았다.
 
 ## 이전 범위 — DevPedia 직접 구현을 중심으로 한 Spring 실무 우선 학습 (BLR-0023, 대체됨)
 
