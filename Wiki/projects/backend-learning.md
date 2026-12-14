@@ -29,17 +29,7 @@ related_to: [BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-000
 프로젝트의 권위 원본은 저장소의 [README](https://github.com/guseoh/large-scale-board/blob/main/README.md), [학습 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_ROADMAP.md), [진행 체크리스트](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_PROGRESS.md), [Phase 0~13 상세 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/ROADMAP.md), [AGENTS.md](https://github.com/guseoh/large-scale-board/blob/main/AGENTS.md)다. 2026-12-14 GitHub 확인 시 원격 main은 1e4352d91517c0edf8b6169bf9444b372c24a58d(2026-12-04)였고, 체크리스트에는 S01~S03 완료, S04의 SQL 관찰·변경 실패 롤백 검증 미완료, S05 수정·삭제·목록 Slice가 다음 작업으로 기록되어 있다. 이 기록은 원격 문서 기준이며, 로컬 미푸시 변경은 확인하지 않았다. 다음 실제 구현 전에 로컬·원격 작업 트리를 다시 대조한다.
 ## 이전 범위 — DevPedia 직접 구현을 중심으로 한 Spring 실무 우선 학습 (BLR-0023, 대체됨)
 
-이전 기록은 DevPedia 구현과 Spring 학습을 연결했던 당시 범위를 보존한다. 현재 Spring 전용 학습 트랙에는 적용하지 않으며, 대체 결정은 [BLR-0024](../decisions/BLR-0024.md)를 따른다.
-
-
-
-[확정 결정 BLR-0023](../decisions/BLR-0023.md)에 따라 별도 학습 계획서 PDF를 만들지 않고 기존 김영한 Spring 강의 PDF와 각 강의의 원본 예제 맥락을 그대로 사용한다. Spring 학습의 당면 목표는 프레임워크 내부 구현의 선행 마스터가 아니라 DevPedia를 사용자가 직접 설계·구현·검증할 수 있는 실무 기본기를 확보하는 것이다.
-
-기존 Spring 7과정·34주제·17개 우선 심화 커리큘럼은 장기 학습 순서로 보존하되, 전체 완주를 프로젝트 착수 조건으로 삼지 않는다. 현재 DevPedia 구현 Slice에 필요한 강의 내용을 먼저 학습하고, 문제와 요구사항 → 단순한 접근 → Spring의 해결 방식 → 코드 적용 → 실행·실패 흐름과 설계 트레이드오프 순서로 이해한다. Servlet/JSP·수제 MVC 발전 과정과 프레임워크 내부 구현은 현재 개념을 이해하는 데 필요한 만큼만 다루고, 세부 메커니즘은 후속 복습 또는 실제 디버깅 필요 시 심화한다.
-
-DevPedia의 백엔드 코드는 사용자가 처음부터 직접 작성한다. 기존 요구사항·도메인·API·DB·보안 설계 문서는 해당 Slice에서 다시 확인하고 이해한 뒤 활용하되, AI가 이전에 생성한 구현 코드를 무비판적으로 복사하거나 정답으로 취급하지 않는다. ChatGPT는 개념 강의, 클래스 책임·요청 흐름·트랜잭션·보안 경계 설명, 최소 뼈대와 힌트, 사용자 작성 코드 리뷰, 테스트 설계·오류 분석을 담당한다. 완성 코드를 선제 제공하지 않으며 사용자가 요청한 구체 범위에서만 예제 코드를 제공한다.
-
-DevPedia가 사용하는 JPA와 Spring Security는 기존 Spring 7과정과 구분되는 별도 학습 영역이다. 다만 프로젝트 구현에 필요한 Entity·매핑·Repository·영속성·기본 트랜잭션 및 인증·세션·CSRF·인가의 실용 범위는 해당 Slice에서 함께 학습한다. JPA 또는 Security 전체 과정을 미리 끝내야 하는 것은 아니다. 프로젝트의 실제 순서와 완료 기준은 DevPedia 원본 저장소를 따른다. 이번 결정은 학습 운영만 확정했으며 코드 구현·빌드·테스트·배포·학습 완료를 의미하지 않는다.
+2026-12-14 이전에는 DevPedia를 Spring 학습의 Output으로 연결하는 방안을 검토했다. 사용자가 DevPedia와 Spring 전체 학습을 별도 운영하고, 기존 대규모 게시판을 실습 Output으로 사용하기로 범위를 바로잡아 해당 결정은 대체됐다. 당시 판단 근거와 상세 경위는 [BLR-0023](../decisions/BLR-0023.md)에 보존한다. 현재 학습 범위에는 적용하지 않는다.
 
 ## 2026-12-08 — 설명 품질 유지와 범위 제한의 절충안
 
