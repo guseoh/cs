@@ -4,7 +4,7 @@ type: project
 project: backend-learning
 status: active
 created_at: 2026-11-04
-updated_at: 2026-12-08
+updated_at: 2026-12-14
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
@@ -13,10 +13,19 @@ sources:
   - https://github.com/guseoh/large-scale-board/blob/main/docs/PROJECT_HANDOFF.md
 depends_on: []
 supersedes: []
-related_to: [BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
+
+## 2026-12-14 — 기존 강의 PDF를 유지하고 커머스 코드를 Output으로 발전
+
+[확정 결정 BLR-0023](../decisions/BLR-0023.md)에 따라 별도의 Spring 학습 계획서 PDF를 새로 만들지 않는다. 김영한의 기존 강의 PDF와 각 강의의 원본 예제 프로젝트를 학습 Input으로 그대로 활용한다. 강의마다 도메인과 예제 프로젝트가 다르므로 모든 강의 예제를 하나의 커머스 프로젝트로 통합하거나 각 강의별 예제를 모두 별도 장기 프로젝트로 완성하지 않는다.
+
+장기 Output은 Spring Core의 회원·주문·할인 예제를 출발점으로 점진적으로 발전시키는 커머스 프로젝트다. 이후 강의에서 배운 기술 중 실제 커머스 요구사항과 설계에 적합한 내용을 선택적으로 적용한다. 커머스에 억지로 넣을 필요가 없는 Proxy, BeanPostProcessor, ThreadLocal, Auto Configuration 등의 개념은 작은 격리 실험이나 테스트 코드로 확인한다. 기존 [7과정·34주제·17개 우선 심화 커리큘럼](../knowledge/BLK-0002.md)은 유지한다.
+
+학습 흐름은 강의 원본 자료 확인 → 개념과 동작 원리 이해 → 커머스 적용 필요성 판단 → 직접 구현·테스트·리뷰 → 필요한 설계 개선이다. 이번 결정은 운영 방식만 확정했으며 커머스 저장소·초기 코드·기능 범위·버전과 실제 구현/검증은 아직 확정 또는 수행되지 않았다.
+
 
 ## 2026-12-08 — 설명 품질 유지와 범위 제한의 절충안
 
