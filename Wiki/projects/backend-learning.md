@@ -18,16 +18,15 @@ related_to: [BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-000
 
 # 백엔드 학습 — 프로젝트 공통 현황
 
-## 2026-12-14 — Spring 전용 학습 범위와 L1·L2·L3 깊이 구분
+## 2026-12-14 — Spring 전용 학습 범위와 대규모 게시판 실습
 
-[확정 범위 결정 BLR-0024](../decisions/BLR-0024.md)에 따라 이 학습 트랙은 김영한 Spring 7개 과정·34개 주제만 다룬다. JPA, Spring Security, Java 전반, DB 심화, 네트워크, Linux 등 다른 기술 영역과 DevPedia는 이 트랙의 로드맵이나 프로젝트에 연결하지 않는다. 다른 기술의 상세 학습은 해당 학습 공간에 맡기고, Spring 기능 설명에 필요한 최소 맥락만 제공한다.
+[확정 결정 BLR-0024](../decisions/BLR-0024.md)에 따라 이 학습 트랙은 김영한 Spring 7개 과정·34개 주제만 다룬다. 기존 34개 주제의 L1/L2 배정도 사용자 승인으로 확정했다. 모든 주제에서 L1(Practical Usage)을 확보하고 22개 주제는 L2(Design & Mechanism)까지 학습하며, L3(Internals & Research)는 후속 심화로 둔다. 기존 커리큘럼의 7과정·34주제·17개 우선 심화 순서는 유지한다.
 
-기존 강의 PDF를 그대로 Input으로 사용하고 별도 학습 PDF를 만들지 않는다. Bottom-up 설명은 유지하되 현재 목표는 Spring Boot 프로젝트에 투입 가능한 실무 기본기를 먼저 확보하는 것이다. 모든 34개 주제의 L1(Practical Usage)을 기본으로 하고, 객체 설계·요청 처리·트랜잭션·프록시 경계·설정과 운영 등 중요한 주제는 L2(Design & Mechanism)까지 학습한다. L3(Internals & Research)는 프레임워크 소스 추적·직접 재현·내부 알고리즘 및 성능 연구를 의미하며, 현재 프로젝트 투입의 선행 조건이 아니라 추후 복습이나 실제 문제 발생 시 진행한다.
+별도 커머스 프로젝트나 새 Spring 학습 저장소를 만들지 않고, 실습 Output은 기존 [guseoh/large-scale-board](https://github.com/guseoh/large-scale-board)로 확정한다. Spring 이론은 기존 강의 PDF와 BLK-0002의 순서를 따라 학습하고, 실제 게시판 Slice에서 적용할 수 있는 Spring 개념은 직접 구현·테스트·요청 흐름으로 검증한다. 게시판에 자연스럽게 적용되지 않는 Spring 기능은 기능을 억지로 추가하지 않고 작은 독립 예제로 확인한다.
 
-34개 주제의 현재 L1/L2 배정과 L3 보류 범위는 BLR-0024에 제안 초안으로 기록되어 있으며, 사용자가 세부 배정을 확인하기 전까지 확정된 주제별 깊이로 간주하지 않는다. 기존 BLK-0002의 7과정·34주제 및 17개 '심화' 우선순위는 유지한다. 기존 '심화/표준' 표기는 새 L1/L2/L3와 같은 등급이 아니다.
+이 학습 트랙에서 다루는 범위는 Spring Framework/Spring Boot뿐이다. 대규모 게시판 저장소의 기존 S01~S08, Phase 0~13, 커뮤니티 확장, JPA, Spring Security, SQL·DB 심화, 동시성, 메시징 및 운영 영역의 구현 순서와 완료 기준을 이 트랙에서 다시 설계하거나 대신 관리하지 않는다. JPA·Security 등 별도 학습 영역의 상세 이론은 해당 공간에서 진행하고, Spring과 직접 맞닿는 통합 지점만 필요한 만큼 설명한다.
 
-실습은 Spring 학습용 독립 Git 저장소 안에서 간단한 이커머스/쇼핑몰 애플리케이션을 점진적으로 발전시키는 방식으로 운영한다. 통합 Commerce 앱과 강의 예제·작은 실험은 같은 저장소에 둘 수 있지만, 모든 예제를 하나의 애플리케이션이나 Gradle 의존 그래프로 연결하지 않는다. DevPedia는 별도 프로젝트이며 이 학습 트랙의 코드·도메인·진도와 연결하지 않는다. 저장소 이름·실제 생성·빌드 경계·Commerce 요구사항은 미확정이다.
-
+프로젝트의 권위 원본은 저장소의 [README](https://github.com/guseoh/large-scale-board/blob/main/README.md), [학습 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_ROADMAP.md), [진행 체크리스트](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_PROGRESS.md), [Phase 0~13 상세 로드맵](https://github.com/guseoh/large-scale-board/blob/main/docs/ROADMAP.md), [AGENTS.md](https://github.com/guseoh/large-scale-board/blob/main/AGENTS.md)다. 2026-12-14 GitHub 확인 시 원격 main은 1e4352d91517c0edf8b6169bf9444b372c24a58d(2026-12-04)였고, 체크리스트에는 S01~S03 완료, S04의 SQL 관찰·변경 실패 롤백 검증 미완료, S05 수정·삭제·목록 Slice가 다음 작업으로 기록되어 있다. 이 기록은 원격 문서 기준이며, 로컬 미푸시 변경은 확인하지 않았다. 다음 실제 구현 전에 로컬·원격 작업 트리를 다시 대조한다.
 ## 이전 범위 — DevPedia 직접 구현을 중심으로 한 Spring 실무 우선 학습 (BLR-0023, 대체됨)
 
 이전 기록은 DevPedia 구현과 Spring 학습을 연결했던 당시 범위를 보존한다. 현재 Spring 전용 학습 트랙에는 적용하지 않으며, 대체 결정은 [BLR-0024](../decisions/BLR-0024.md)를 따른다.
