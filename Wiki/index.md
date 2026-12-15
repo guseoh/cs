@@ -225,6 +225,9 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0003](knowledge/SHK-0003.md) | published | Hermit 에이전트 IDE 심층 코드 분석 및 개선·확장 마스터 플랜 (12월 7일 OMH 및 멀티 에이전트 하네스 확장 벤치마킹 포함) | shared |
 | [SHK-0004](knowledge/SHK-0004.md) | draft | 독립 기술 블로그 글 주제 51개 및 우선 작성 후보 | shared |
 | [SHK-0015](knowledge/SHK-0015.md) | draft | 데이터 스토어 연구 D01–D04 · 저장 경로·복구 가설과 백엔드 도메인 비교 | shared |
+| [SHK-0016](knowledge/SHK-0016.md) | draft | A · 문서 변환 API의 사용량 원장과 정정 시스템 | shared |
+| [SHK-0017](knowledge/SHK-0017.md) | draft | B · 상품 검색 인덱스를 검증하고 복구하는 변경 로그 저장소 | shared |
+| [SHK-0018](knowledge/SHK-0018.md) | draft | C · 파트너 웹훅의 전달 이력과 선택적 복구 플랫폼 | shared |
 | [GRK-0001](knowledge/GRK-0001.md) | draft | 한국어 개인 블로그·공식 자료·교양서 분야별 읽을거리 후보(매회 검증 필요) | general-reading |
 
 ## Lesson index
