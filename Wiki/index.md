@@ -230,7 +230,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHK-0017](knowledge/SHK-0017.md) | draft | B · 상품 검색 인덱스를 검증하고 복구하는 변경 로그 저장소 | shared |
 | [SHK-0018](knowledge/SHK-0018.md) | draft | C · 파트너 웹훅의 전달 이력과 선택적 복구 플랫폼 | shared |
 | [SHK-0019](knowledge/SHK-0019.md) | draft | 세 제품의 로컬 구성 요소 실측, 수요 조사와 후속 검증 설계 | shared |
-| [SHK-0020](knowledge/SHK-0020.md) | draft | 데이터 스토어 공동 설계·AI 구현·실험과 기술 학습 운영안 | shared |
+| [SHK-0020](knowledge/SHK-0020.md) | draft | 데이터 스토어 설계 토론·AI 자율권·구현 후 코드 학습 운영안 | shared |
 | [GRK-0001](knowledge/GRK-0001.md) | draft | 한국어 개인 블로그·공식 자료·교양서 분야별 읽을거리 후보(매회 검증 필요) | general-reading |
 
 ## Lesson index
