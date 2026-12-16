@@ -268,6 +268,26 @@ def analyze(root):
                 # Avoid printing raw URLs (which can contain credentials).
                 errors.append(f"{source}:{line}: {exc}")
 
+    # A manually curated README is a separate publication surface, not a
+    # graph input. Check its explicit links without generating nodes or edges.
+    if build.readme_mode(root) == "manual":
+        source = "README.md"
+        seen_readme = set()
+        for kind, target, line in links((root / source).read_text(encoding="utf-8-sig")):
+            try:
+                if kind == "markdown" and external_target(target):
+                    if target.startswith("mailto:"):
+                        continue
+                    url = external_key(target)
+                    remember_external(url, source, line)
+                    if url in seen_readme:
+                        warnings.append(f"{source}:{line}: duplicate external link")
+                    seen_readme.add(url)
+                else:
+                    resolver.resolve(source, kind, target)
+            except (ValueError, UnicodeError) as exc:
+                errors.append(f"{source}:{line}: {exc}")
+
     for label, groups in (("duplicate title", titles), ("duplicate body", hashes)):
         for paths in groups.values():
             if len(paths) > 1:
