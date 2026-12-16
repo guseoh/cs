@@ -75,6 +75,8 @@ Spring Framework와 Spring Boot에 집중한다. JPA 상세 학습, Spring Secur
 
 [Board PR #11](https://github.com/guseoh/large-scale-board/pull/11)은 기존 Phase 0~13의 실험 기준을 보존한 18개 Chapter/77개 Slice 개정안과 강의 지침을 포함한다. 세부 목차는 검토안이며 개별 기능·기술 적용·실험이 끝났다는 뜻이 아니다. 문서 7개 원격 대조 및 기존 Phase 내용·검증 기록 보존을 확인했다. 원본 PR은 미병합이고 실행 코드/설정이나 애플리케이션 검증은 이번 작업에 포함되지 않았다. 다음 수업은 C01-S01 Lombok 전환, 이어서 미완료 Article 수정·삭제·목록이다. 실제 진도와 이후 PR 상태는 [Board 진행표](https://github.com/guseoh/large-scale-board/blob/main/docs/LEARNING_PROGRESS.md)와 원본 PR에서 재확인한다.
 
+후속 문서 정리(2026-12-16): [프로젝트 Wiki Home](https://github.com/guseoh/large-scale-board/wiki), [Roadmap](https://github.com/guseoh/large-scale-board/wiki/Roadmap), 사이드바, [이전 인수인계](https://github.com/guseoh/large-scale-board/wiki/Handoff-Continue-On-Another-PC), [Decisions](https://github.com/guseoh/large-scale-board/wiki/Decisions)를 실제 원격 페이지에서 갱신하고 저장 후 표시를 확인했다. 기존 31개 Wiki 페이지를 삭제하지 않았고, 이전 Roadmap 원문은 접기 영역·수정 이력에 보존했다. README는 PR #11의 e2c3c4f5d18ab98f31271c8eb46d4d5890a6541e에서 소개·기술 학습 범위·문서 탐색 중심으로 정리했다. 두 PR의 병합 및 실제 실행 변경은 별도다.
+
 ## 2026-12-03 — Large-scale Board 시스템 설계·장애 실험과 기술 학습
 
 [BLR-0019](../decisions/BLR-0019.md)에 따라 게시판 기능을 직접 구현하면서 Spring MVC·DI·검증·예외·테스트를 학습하고, JPA의 데이터 접근·트랜잭션과 Spring Security의 인증·인가를 실제 기능에 적용한다. 프로젝트 로드맵을 따라 요구사항과 제약을 정리하고 설계 대안을 비교하며, 성능과 장애 시 동작을 재현·측정한다. 인프런 강의는 참고 자료로 사용한다.
