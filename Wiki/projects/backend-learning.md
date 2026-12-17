@@ -15,7 +15,7 @@ sources:
   - https://docs.spring.io/spring-boot/reference/
 depends_on: []
 supersedes: []
-related_to: [BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
+related_to: [BLR-0030, BLR-0029, BLR-0028, BLR-0025, BLR-0024, BLR-0023, BLR-0022, BLR-0021, BLR-0001, BLR-0002, BLR-0003, BLR-0004, BLR-0005, BLR-0006, BLR-0007, BLR-0008, BLR-0009, BLR-0010, BLR-0011, BLR-0012, BLK-0001, BLK-0002, BLK-0003, AGT-0001, AGK-0001, BLR-0013, BLR-0014, BLR-0015, BLR-0016, BLR-0017, BLR-0018, BLR-0019, BLR-0020, PRJ-LOGISTICS-LEARNING, LGR-0001, LGK-0001, PRJ-BACKEND-SYSTEMS-LAB, BSL-0001, BSL-0002, BSL-0003, BSK-0001, SHK-0002]
 ---
 
 # 백엔드 학습 — 프로젝트 공통 현황
@@ -74,6 +74,8 @@ Spring Framework와 Spring Boot에 집중한다. JPA 상세 학습, Spring Secur
 [BLR-0029](../decisions/BLR-0029.md)에 따라 모든 Slice의 권장 코드는 현재 요구와 확정된 후속 로드맵을 고려하여 OOP·SOLID·Spring 관례·필수 방어·예외·데이터 무결성·검증을 처음부터 반영한다. 정상 동작만을 목표로 품질 보완을 미루지 않고, 불필요한 미래 추상화도 강제하지 않는다. 시스템 규모나 요구 변화에 따른 기술 실험은 유지한다. 사용자 직접 앱 코드 작성과 AI 검증 지원 역할은 동일하다.
 
 원본 Board PR #11 병합 및 main 7bdb5c74b357fa61ed7573ed32aff80e8126db67의 문서 상태를 확인했다. C03-S01은 사용자 보고이며 원격 진행표 및 로컬 코드와의 대조는 미완료다. 페이지 응답 계약 및 회원 가입 예외 처리 구조의 구체 설계는 검토 후보이며 코드 변경·테스트는 수행하지 않았다. 다음 작업은 원본 지침의 품질 기준 반영과 C01~C03의 기존 코드 검토다.
+
+후속 검토: [PR #12](https://github.com/guseoh/large-scale-board/pull/12)에 실무 코드 품질 게이트와 지침 v3을 반영했다. [BLR-0030](../decisions/BLR-0030.md)에 따라 Flyway는 미도입하고 Docker 의존 신규 실습은 후속 도입한다. 현재 Board main 1cace3c6824a19e9ae4e7a44423be7bea347a409에서 Article CRUD/목록과 회원 엔티티·서비스 일부, 초기 DDL의 작성자 FK를 확인했다. CI #29 빌드 성공, test NO-SOURCE. 원본 지침 PR이 미병합이며 코드·DB 변경과 테스트 실행은 수행하지 않았다. 다음은 C03-S01까지 필요한 코드 품질 보완·회귀 검증 후 C03-S02 재개다.
 
 ## 2026-12-16 — Large-scale Board 실전 교재형 기술 실험 트랙
 
