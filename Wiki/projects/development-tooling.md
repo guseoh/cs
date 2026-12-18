@@ -63,4 +63,4 @@ Orca 실제 설치 버전 및 Windows에서의 터미널·Git·JDK·Gradle·Mave
 
 ## 2026-12-18 기술 블로그 Obsidian 작성 호환
 
-VS Code 작성 환경을 유지하면서 Vault Linter·읽기 CSS·발행 가능한 플러그인 문법을 Astro에서 호환한다. [SHD-0006](../decisions/SHD-0006.md)에 결정, 검증 범위와 제한을 기록했다. 블로그 PR #138의 로컬 기능·브라우저 검증이 통과했으며 원격 CI 완료와 운영 배포는 미확인이다. Vault 원본과 기존 공개 게시글은 일괄 수정하지 않았다.
+VS Code 작성 환경을 유지하면서 Vault Linter·읽기 CSS·발행 가능한 플러그인 문법을 Astro에서 호환한다. [SHD-0006](../decisions/SHD-0006.md)에 결정, 검증 범위와 제한을 기록했다. 블로그 PR #138의 로컬 기능·브라우저 검증(61/61), 원격 전체 CI, main 병합, Pages 배포 성공 및 공개 배포 SHA를 확인했다. 사용자 PC 동기화는 미확인이다. Vault 원본과 기존 공개 게시글은 일괄 수정하지 않았다.
