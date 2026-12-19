@@ -17,7 +17,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | Project | Snapshot | Last checked |
 | --- | --- | --- |
 | LLM Wiki 자체 | [PRJ-LLM-WIKI](projects/llm-wiki.md) · [PR 병합 후 브랜치 정리](decisions/WIKI-0004.md) · [Obsidian 연동](decisions/WIKI-0007.md) | 2026-11-27 |
-| 공통 개발 환경 (Orca·Obsidian) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) · [시작 성능 기준선](knowledge/SHK-0002.md#2026-12-09-후속-성능-최적화와-기준선) | 2026-12-09 |
+| 공통 개발 환경 (Orca·Obsidian·VS Code) | [PRJ-DEVELOPMENT-TOOLING](projects/development-tooling.md) · [Orca 공통 도구 결정](decisions/SHD-0001.md) · [VS Code 블로그 작성 환경 고도화](decisions/SHD-0007.md) · [SVG 자동 첨부 호환성](projects/development-tooling.md#2026-11-30-obsidian-svg-자동-첨부-호환성-개선) · [Image Grid 캡션](projects/development-tooling.md#2026-12-01-obsidian-image-grid-캡션-호환성) · [시작 성능 기준선](knowledge/SHK-0002.md#2026-12-09-후속-성능-최적화와-기준선) | 2026-12-18 |
 | Hermit (Windows 에이전트 IDE) | [PRJ-HERMIT](projects/hermit.md) · [심층 코드 분석 및 터미널 기반 ADE 실행 구조 대조](knowledge/SHK-0003.md) · [푸터 사용량 보존](decisions/SHD-0002.md) · [독립 기술 글 주제 51개](knowledge/SHK-0004.md) | 2026-12-07 |
 | 교양 읽기·자유로운 사유 | [PRJ-GENERAL-READING](projects/general-reading.md) · [확정 읽기 방식](decisions/GRD-0001.md) · [분야별 자료·도서 후보](knowledge/GRK-0001.md) | 2026-11-21 |
 | 백엔드 학습 — Spring 전용 학습 트랙 | [PRJ-BACKEND-LEARNING](projects/backend-learning.md) · [Spring 강의 방식·범위·이미지 활용](decisions/BLR-0025.md) · [이전 범위·깊이 결정](decisions/BLR-0024.md) · [34개 주제 정본](knowledge/BLK-0002.md) · [개념 학습 절충안](decisions/BLR-0022.md) | 2026-12-14 |
@@ -40,6 +40,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [SHD-0003](decisions/SHD-0003.md) | accepted | 기술 자체 구현·비교 실험 단일 연구 저장소 | shared |
 | [SHD-0004](decisions/SHD-0004.md) | accepted | 초기 연구 Java 고정 및 교재 학습 독립 운영 | shared |
 | [SHD-0005](decisions/SHD-0005.md) | accepted | 기술 연구 저장소 내부 학습 문서 및 README 주제 색인 | shared |
+| [SHD-0007](decisions/SHD-0007.md) | accepted | VS Code · Obsidian 기술 블로그 작성 환경 충돌 방지 및 고도화 | shared |
 | [WIKI-0001](decisions/WIKI-0001.md) | accepted | Separate AI Wiki from Study | llm-wiki |
 | [WIKI-0002](decisions/WIKI-0002.md) | accepted | Existing GitHub Markdown as common source | llm-wiki |
 | [WIKI-0003](decisions/WIKI-0003.md) | accepted | PawCycle AI Project Memory: exhaustive source dispositions and continuous capture | llm-wiki |
