@@ -4,10 +4,11 @@ type: project
 project: shared
 status: active
 created_at: 2026-11-21
-updated_at: 2026-12-18
+updated_at: 2026-12-19
 evidence_level: user-confirmed
 capture_mode: manual
 sources:
+  - https://github.com/guseoh/guseoh.github.io/pull/140
   - https://github.com/guseoh/cs/issues/142
   - https://github.com/guseoh/cs/pull/143
   - https://github.com/guseoh/cs/pull/144
@@ -66,3 +67,8 @@ Orca 실제 설치 버전 및 Windows에서의 터미널·Git·JDK·Gradle·Mave
 ## 2026-12-18 VS Code · Obsidian 기술 블로그 작성 환경 고도화
 
 [SHD-0007](../decisions/SHD-0007.md)으로 `guseoh/guseoh.github.io`의 VS Code 워크스페이스 설정, `.prettierignore`, `.markdownlint.jsonc`, 스니펫, 작업 명령, `AGENTS.md` 및 작성 문서를 정비했다. 실제 Windows VS Code(`1.150.0`) 설치 확장 스키마를 기준으로 Prettier·markdownlint·Markdown All in One·Markdown Preview Enhanced·Paste Image·cSpell 충돌을 워크스페이스 단위에서 차단했다. [PR #139](https://github.com/guseoh/guseoh.github.io/pull/139)의 원격 CI([run 50269326036](https://github.com/guseoh/guseoh.github.io/actions/runs/50269326036)), `main` 병합(`3e485b0a3685585d36e7e49b5d07201bf81d56cb`), GitHub Pages 배포([run 50269868708](https://github.com/guseoh/guseoh.github.io/actions/runs/50269868708)) 및 공개 `deploy-meta.json` 일치를 확인했다. 실제 VS Code GUI 인터랙티브 조작 확인은 사용자 로컬 확인 절차로 남겼다.
+
+
+## 2026-12-19 Obsidian 단축키 통일
+
+[SHD-0007](../decisions/SHD-0007.md)의 후속 결정으로 Vault의 사용자 지정 10개 단축키를 블로그 Markdown에 한정한 로컬 VS Code 확장으로 구현했다. [PR #140](https://github.com/guseoh/guseoh.github.io/pull/140)은 작성 시점에 열려 있다. Ctrl+X는 Callout Integrator 인용 중첩이며, 다른 프로젝트의 잘라내기와 전역 설정을 유지한다. 로컬 단위·빌드·VSIX 패키징 및 별도 Chromium 검사 통과를 확인했으며 사용자 Windows GUI·키 입력 우선순위와 확장 호스트 CI 결과는 아직 확인하지 않았다.
