@@ -71,4 +71,4 @@ Orca 실제 설치 버전 및 Windows에서의 터미널·Git·JDK·Gradle·Mave
 
 ## 2026-12-19 Obsidian 단축키 통일
 
-[SHD-0007](../decisions/SHD-0007.md)의 후속 결정으로 Vault의 사용자 지정 10개 단축키를 블로그 Markdown에 한정한 로컬 VS Code 확장으로 구현했다. [PR #140](https://github.com/guseoh/guseoh.github.io/pull/140)은 작성 시점에 열려 있다. Ctrl+X는 Callout Integrator 인용 중첩이며, 다른 프로젝트의 잘라내기와 전역 설정을 유지한다. 로컬 단위·빌드·VSIX 패키징 및 별도 Chromium 검사 통과를 확인했으며 사용자 Windows GUI·키 입력 우선순위와 확장 호스트 CI 결과는 아직 확인하지 않았다.
+[SHD-0007](../decisions/SHD-0007.md)의 후속 결정으로 Vault의 사용자 지정 10개 단축키를 블로그 Markdown에 한정한 로컬 VS Code 확장으로 구현했다. [PR #140](https://github.com/guseoh/guseoh.github.io/pull/140)은 최종 Validate 두 job 모두 통과 후 main에 병합되었다. Ctrl+X는 Callout Integrator 인용 중첩이며, 다른 프로젝트의 잘라내기와 전역 설정을 유지한다. 로컬 단위·빌드·VSIX 패키징 및 별도 Chromium 검사 통과를 확인했으며 Playwright E2E 61/61 및 원격 VS Code 확장 호스트·VSIX 패키징 job 통과를 확인했다. 사용자 Windows GUI와 실제 키 입력 우선순위는 아직 확인하지 않았다.
