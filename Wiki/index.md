@@ -88,6 +88,7 @@ This directory holds **retrievable context for AI tools**, not a duplicate of ex
 | [BLR-0029](decisions/BLR-0029.md) | accepted | Large-scale Board 실무 수준 객체지향·SOLID·방어·예외·검증 품질 기준 | backend-learning |
 | [BLR-0030](decisions/BLR-0030.md) | accepted | Large-scale Board Flyway 미도입·SQL DDL 관리·Docker 후속 도입 | backend-learning |
 | [BLR-0031](decisions/BLR-0031.md) | accepted | Large-scale Board 구현 우선·테스트 및 실행 검증 별도 진행 | backend-learning |
+| [BLR-0032](decisions/BLR-0032.md) | accepted | 데이터 스토어 B 상품 검색 검증·복구 우선, A 사용량 원장과 C 웹훅은 후속 보존 | backend-learning |
 | [BLR-0023](decisions/BLR-0023.md) | superseded | DevPedia 직접 구현 중심 Spring 학습 (이전 범위) | backend-learning |
 | [BLR-0021](decisions/BLR-0021.md) | superseded | 핵심·구현 우선 개념 학습 및 질문 기반 선택적 심화 | backend-learning |
 | [BLR-0012](decisions/BLR-0012.md) | superseded | Java·Spring 재시작 및 JPA·Security 별도 학습: 핵심 이해와 선택적 정리 | backend-learning |
