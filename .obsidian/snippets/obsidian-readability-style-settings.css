@@ -104,7 +104,7 @@ settings:
     id: inline-code-bg-alpha
     title: 배경 강도
     type: variable-number
-    default: 0.075
+    default: 0.04
     min: 0
     max: 0.2
     step: 0.005
@@ -112,7 +112,7 @@ settings:
     id: inline-code-border-alpha
     title: 테두리 강도
     type: variable-number
-    default: 0.065
+    default: 0.02
     min: 0
     max: 0.2
     step: 0.005
@@ -286,7 +286,7 @@ settings:
     format: "%"
   -
     id: mermaid-diagram-size
-    title: Mermaid 다이어그램 크기
+    title: Mermaid 다이어그램 최대 비율
     type: variable-number
     default: 78
     min: 50
@@ -318,8 +318,8 @@ body {
     --code-block-margin-bottom: 7px;
     --code-list-gap: -0.35em;
 
-    --inline-code-bg-alpha: 0.075;
-    --inline-code-border-alpha: 0.065;
+    --inline-code-bg-alpha: 0.04;
+    --inline-code-border-alpha: 0.02;
     --inline-code-radius: 4px;
 
     --body-line-height: 1.7;
@@ -350,7 +350,7 @@ body {
     --image-grid-caption-gap: 6px;
 
     --readability-bold-color: #f0f2f6;
-    --readability-inline-color: #cad8ea;
+    --readability-inline-color: #d4d9e0;
     /* IntelliJ New UI Dark 기반 공통 팔레트 (IDE 의미 분석과는 별개). */
     --readability-code-color: #bcbec4;
     --readability-code-background: #1e1f22;
@@ -384,6 +384,11 @@ body {
 
 .markdown-rendered .el-p + .el-p {
     margin-top: var(--paragraph-gap);
+}
+
+/* 인용문과 목록 안의 연속 문단은 .el-p 래퍼가 없다. */
+.markdown-rendered :is(blockquote, li) > p + p {
+    margin-top: 0.8em;
 }
 
 .markdown-rendered .el-p + .el-ul,
@@ -483,27 +488,19 @@ body {
     border: 1px solid rgba(
         180, 200, 225,
         var(--inline-code-border-alpha)
-    );
+    ) !important;
 
     border-radius: var(--inline-code-radius);
     padding: 1px 5px;
 
     color: var(--readability-inline-color) !important;
-    font-size: 0.91em;
-    font-weight: 500;
+    font-size: 0.9em;
+    font-weight: 500 !important;
 
     font-family: var(--readability-code-font);
     font-feature-settings: "calt" 1, "liga" 1;
 
     box-shadow: none !important;
-}
-
-.theme-dark .markdown-rendered :not(pre) > code {
-    font-weight: 550;
-}
-
-.theme-dark .markdown-source-view.mod-cm6 .cm-inline-code {
-    font-weight: 500;
 }
 
 /* =========================================
@@ -587,134 +584,134 @@ pre > code[class*="language-"]::before {
    05. 언어별 코드 블록 표시
    ========================================= */
 
-/* 언어명 */
+/* 언어명. ```SQL처럼 대문자로 써도 표시한다. */
 
-.markdown-rendered pre > code.language-java::before {
+.markdown-rendered pre > code[class~="language-java" i]::before {
     content: "Java";
 }
 
-.markdown-rendered pre > code.language-kotlin::before {
+.markdown-rendered pre > code[class~="language-kotlin" i]::before {
     content: "Kotlin";
 }
 
-.markdown-rendered pre > code.language-groovy::before {
+.markdown-rendered pre > code[class~="language-groovy" i]::before {
     content: "Groovy";
 }
 
-.markdown-rendered pre > code.language-gradle::before {
+.markdown-rendered pre > code[class~="language-gradle" i]::before {
     content: "Gradle";
 }
 
-.markdown-rendered pre > code.language-sql::before {
+.markdown-rendered pre > code[class~="language-sql" i]::before {
     content: "SQL";
 }
 
-.markdown-rendered pre > code.language-json::before {
+.markdown-rendered pre > code[class~="language-json" i]::before {
     content: "JSON";
 }
 
 .markdown-rendered pre > code:is(
-    .language-yaml,
-    .language-yml
+    [class~="language-yaml" i],
+    [class~="language-yml" i]
 )::before {
     content: "YAML";
 }
 
-.markdown-rendered pre > code.language-xml::before {
+.markdown-rendered pre > code[class~="language-xml" i]::before {
     content: "XML";
 }
 
-.markdown-rendered pre > code.language-html::before {
+.markdown-rendered pre > code[class~="language-html" i]::before {
     content: "HTML";
 }
 
-.markdown-rendered pre > code.language-css::before {
+.markdown-rendered pre > code[class~="language-css" i]::before {
     content: "CSS";
 }
 
 .markdown-rendered pre > code:is(
-    .language-javascript,
-    .language-js
+    [class~="language-javascript" i],
+    [class~="language-js" i]
 )::before {
     content: "JavaScript";
 }
 
 .markdown-rendered pre > code:is(
-    .language-typescript,
-    .language-ts
+    [class~="language-typescript" i],
+    [class~="language-ts" i]
 )::before {
     content: "TypeScript";
 }
 
-.markdown-rendered pre > code.language-bash::before {
+.markdown-rendered pre > code[class~="language-bash" i]::before {
     content: "Bash";
 }
 
 .markdown-rendered pre > code:is(
-    .language-shell,
-    .language-sh
+    [class~="language-shell" i],
+    [class~="language-sh" i]
 )::before {
     content: "Shell";
 }
 
-.markdown-rendered pre > code.language-powershell::before {
+.markdown-rendered pre > code[class~="language-powershell" i]::before {
     content: "PowerShell";
 }
 
 .markdown-rendered pre > code:is(
-    .language-dockerfile,
-    .language-docker
+    [class~="language-dockerfile" i],
+    [class~="language-docker" i]
 )::before {
     content: "Dockerfile";
 }
 
-.markdown-rendered pre > code.language-properties::before {
+.markdown-rendered pre > code[class~="language-properties" i]::before {
     content: "Properties";
 }
 
-.markdown-rendered pre > code.language-http::before {
+.markdown-rendered pre > code[class~="language-http" i]::before {
     content: "HTTP";
 }
 
 .markdown-rendered pre > code:is(
-    .language-markdown,
-    .language-md
+    [class~="language-markdown" i],
+    [class~="language-md" i]
 )::before {
     content: "Markdown";
 }
 
 .markdown-rendered pre > code:is(
-    .language-python,
-    .language-py
+    [class~="language-python" i],
+    [class~="language-py" i]
 )::before {
     content: "Python";
 }
 
-.markdown-rendered pre > code.language-c::before {
+.markdown-rendered pre > code[class~="language-c" i]::before {
     content: "C";
 }
 
-.markdown-rendered pre > code.language-cpp::before {
+.markdown-rendered pre > code[class~="language-cpp" i]::before {
     content: "C++";
 }
 
-.markdown-rendered pre > code.language-go::before {
+.markdown-rendered pre > code[class~="language-go" i]::before {
     content: "Go";
 }
 
-.markdown-rendered pre > code.language-rust::before {
+.markdown-rendered pre > code[class~="language-rust" i]::before {
     content: "Rust";
 }
 
-.markdown-rendered pre > code.language-nginx::before {
+.markdown-rendered pre > code[class~="language-nginx" i]::before {
     content: "Nginx";
 }
 
-.markdown-rendered pre > code.language-toml::before {
+.markdown-rendered pre > code[class~="language-toml" i]::before {
     content: "TOML";
 }
 
-.markdown-rendered pre > code.language-ini::before {
+.markdown-rendered pre > code[class~="language-ini" i]::before {
     content: "INI";
 }
 
@@ -724,9 +721,9 @@ pre > code[class*="language-"]::before {
 
 .theme-dark .markdown-rendered pre:has(
     > code:is(
-        .language-text,
-        .language-plaintext,
-        .language-txt
+        [class~="language-text" i],
+        [class~="language-plaintext" i],
+        [class~="language-txt" i]
     )
 ) {
     background: rgba(
@@ -744,17 +741,17 @@ pre > code[class*="language-"]::before {
 }
 
 .theme-dark .markdown-rendered pre > code:is(
-    .language-text,
-    .language-plaintext,
-    .language-txt
+    [class~="language-text" i],
+    [class~="language-plaintext" i],
+    [class~="language-txt" i]
 ) {
     color: var(--text-muted);
 }
 
 .theme-dark .markdown-rendered pre > code:is(
-    .language-text,
-    .language-plaintext,
-    .language-txt
+    [class~="language-text" i],
+    [class~="language-plaintext" i],
+    [class~="language-txt" i]
 )::before {
     content: none;
 }
@@ -795,8 +792,9 @@ pre > code[class*="language-"]::before {
     margin-top: 0 !important;
 }
 
+/* 뒤따르는 문단 간격을 고려해 설정값보다 4px 좁게 둔다(기본 7px → 3px). */
 .markdown-rendered .el-pre pre {
-    margin-bottom: 3px !important;
+    margin-bottom: max(0px, calc(var(--code-block-margin-bottom) - 4px)) !important;
 }
 
 .markdown-rendered .el-pre + .el-p {
@@ -1052,94 +1050,20 @@ pre > code[class*="language-"]::before {
     text-align: center;
 }
 
-.markdown-rendered .mermaid svg {
+/* 원래 크기를 유지하고 큰 도식만 줄인다. 작은 도식은 확대하지 않는다. */
+.markdown-rendered .mermaid svg:not(.svg-icon) {
     display: block;
 
-    width: min(
+    width: auto !important;
+
+    max-width: min(
         var(--mermaid-diagram-size),
         var(--mermaid-diagram-max-width)
     ) !important;
 
-    max-width: 100% !important;
     height: auto !important;
     margin-inline: auto;
     text-rendering: geometricPrecision;
-}
-
-/* 시퀀스 다이어그램 */
-
-.theme-dark .markdown-rendered
-.mermaid > svg:has(.actor-line) {
-    filter: none !important;
-    width: min(72%, 680px) !important;
-}
-
-.theme-dark .markdown-rendered .mermaid svg
-:is(rect.actor, .actor rect) {
-    fill: #172638 !important;
-    stroke: #587a9c !important;
-    stroke-width: 1.25px !important;
-}
-
-.theme-dark .markdown-rendered .mermaid svg
-:is(
-    text.actor,
-    text.actor-box,
-    text.actor-man,
-    .actor text,
-    .actor text tspan
-) {
-    fill: #edf1f6 !important;
-    stroke: none !important;
-    font-weight: 600 !important;
-}
-
-.theme-dark .markdown-rendered .mermaid svg
-.actor-line {
-    stroke: #71849b !important;
-    stroke-width: 1.1px !important;
-}
-
-.theme-dark .markdown-rendered .mermaid svg
-:is(.messageText, .messageText tspan) {
-    fill: #e2e8f0 !important;
-    stroke: none !important;
-    font-weight: 500 !important;
-}
-
-.theme-dark .markdown-rendered .mermaid svg
-:is(.messageLine0, .messageLine1) {
-    stroke: #a7b3c2 !important;
-    stroke-width: 1.4px !important;
-}
-
-.theme-dark .markdown-rendered .mermaid svg
-:is(.arrowheadPath, marker path) {
-    fill: #a7b3c2 !important;
-    stroke: #a7b3c2 !important;
-}
-
-.theme-dark .markdown-rendered .mermaid svg
-:is(rect.note, rect.labelBox) {
-    fill: #18283a !important;
-    stroke: #587a9c !important;
-}
-
-.theme-dark .markdown-rendered .mermaid svg
-:is(
-    .noteText,
-    .labelText,
-    .noteText tspan,
-    .labelText tspan
-) {
-    fill: #edf1f6 !important;
-}
-
-@media (max-width: 700px) {
-    .markdown-rendered
-    .mermaid > svg:has(.actor-line) {
-        width: 100% !important;
-    }
 }
 
 /* =========================================
@@ -1187,44 +1111,6 @@ pre > code[class*="language-"]::before {
     box-shadow: none !important;
 
     image-rendering: auto;
-}
-
-/* Image Captions 플러그인 호환 */
-
-.image-grid figure.image-captions-figure {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-
-    position: static !important;
-    margin: 0 !important;
-    padding: 0 !important;
-
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-
-    overflow: visible !important;
-}
-
-.image-grid figure.image-captions-figure > img {
-    display: block !important;
-    position: static !important;
-
-    width: 100% !important;
-    max-width: 100% !important;
-    height: var(--image-grid-height) !important;
-    max-height: var(--image-grid-height) !important;
-
-    object-fit: contain !important;
-    transform: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
 }
 
 /* 캡션은 배경 없이 텍스트만 표시 */
@@ -1574,29 +1460,6 @@ body {
     max-height: 144px;
     border-radius: 0;
 }
-
-
-/* =========================================
-   인라인 코드 강조 완화
-   Reading / Live Preview
-   ========================================= */
-
-body {
-    --inline-code-bg-alpha: 0.040;
-    --inline-code-border-alpha: 0.020;
-    --readability-inline-color: #d4d9e0;
-}
-
-.theme-dark .markdown-rendered :not(pre) > code,
-.theme-dark .markdown-source-view.mod-cm6 .cm-inline-code {
-    background: rgba(255, 255, 255, 0.040) !important;
-    border: 1px solid rgba(180, 200, 225, 0.020) !important;
-    color: #d4d9e0 !important;
-    font-size: 0.90em;
-    font-weight: 500 !important;
-    box-shadow: none !important;
-}
-
 
 /* =========================================
    30. Editing Toolbar 시작 화면 저장본 보정

@@ -190,6 +190,28 @@
 }
 
 /* =========================================
+   열 정렬 지정(:---, :---:, ---:) 존중
+   ========================================= */
+
+.markdown-rendered table :is(th, td)[align="left"],
+.markdown-source-view.mod-cm6
+.cm-table-widget :is(th, td)[align="left"] {
+    text-align: left !important;
+}
+
+.markdown-rendered table :is(th, td)[align="center"],
+.markdown-source-view.mod-cm6
+.cm-table-widget :is(th, td)[align="center"] {
+    text-align: center !important;
+}
+
+.markdown-rendered table :is(th, td)[align="right"],
+.markdown-source-view.mod-cm6
+.cm-table-widget :is(th, td)[align="right"] {
+    text-align: right !important;
+}
+
+/* =========================================
    좁은 화면 대응
    ========================================= */
 
