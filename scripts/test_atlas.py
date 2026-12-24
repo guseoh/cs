@@ -58,6 +58,26 @@ class BlogSnapshotTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate blog URL"):
             blog.parse_posts(feed(post("/%61/"), post("/a/")))
 
+    def test_parses_astro_search_index_format(self):
+        astro_entry = {
+            "title": "Astro post",
+            "url": "/blog/security/test/",
+            "date": "2026-08-05T00:00:00.000Z",
+            "category": "Spring Security",
+            "series": "",
+            "tags": ["Session"],
+            "bodyText": "ignored body",
+        }
+        parsed = blog.parse_posts(feed(astro_entry))
+        self.assertEqual(parsed, [{
+            "title": "Astro post",
+            "url": "/blog/security/test/",
+            "date": "2026-08-05",
+            "category": "spring-security",
+            "categoryName": "Spring Security",
+            "tags": ["Session"],
+        }])
+
     def test_fetch_rejects_oversize_and_wrong_media_type(self):
         response = Mock(status=200)
         response.headers.get_content_type.return_value = "application/json"

@@ -11,9 +11,9 @@ from urllib.parse import quote, unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 BLOG_ORIGIN = "https://guseoh.github.io"
-NAV_URL = BLOG_ORIGIN + "/nav.json"
+NAV_URL = BLOG_ORIGIN + "/search-index.json"
 SNAPSHOT_PATH = Path(__file__).resolve().with_name("blog-index.json")
-MAX_RESPONSE_BYTES = 1024 * 1024
+MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 REQUEST_TIMEOUT = 15
 
 
@@ -85,19 +85,35 @@ def parse_posts(raw):
     for index, value in enumerate(values, start=1):
         if not isinstance(value, dict):
             raise ValueError(f"Blog entry {index} must be an object")
+        raw_category = text_field(value.get("category"), f"Blog entry {index} category")
+        if "categoryName" in value and value.get("categoryName") is not None:
+            category = raw_category
+            category_name = text_field(value.get("categoryName"), f"Blog entry {index} categoryName")
+        else:
+            # Astro search-index.json stores display name in "category" (e.g. "Spring Security").
+            category_name = raw_category
+            category = re.sub(r"\s+", "-", raw_category.lower())
+        raw_date = text_field(value.get("date"), f"Blog entry {index} date")
+        iso_match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})(?:T[0-9:.]+Z)?", raw_date)
+        if not iso_match:
+            raise ValueError(f"Invalid date in blog entry {index}")
+        normalized_date = iso_match.group(1)
+        date.fromisoformat(normalized_date)
         post = {
-            key: text_field(value.get(key), f"Blog entry {index} {key}")
-            for key in ("title", "url", "date", "category", "categoryName")
+            "title": text_field(value.get("title"), f"Blog entry {index} title"),
+            "url": blog_path(value.get("url")),
+            "date": normalized_date,
+            "category": category,
+            "categoryName": category_name,
         }
-        post["url"] = blog_path(post["url"])
         if post["url"] in seen:
             raise ValueError(f"Duplicate blog URL: {post['url']}")
         seen.add(post["url"])
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", post["date"]):
-            raise ValueError(f"Invalid date in blog entry {index}")
-        date.fromisoformat(post["date"])
-        if "series" in value:
-            post["series"] = text_field(value["series"], f"Blog entry {index} series")
+        raw_series = value.get("series")
+        if isinstance(raw_series, str) and raw_series.strip():
+            post["series"] = text_field(raw_series, f"Blog entry {index} series")
+        elif raw_series not in (None, ""):
+            raise ValueError(f"Blog entry {index} series must be a non-empty single-line string")
         tags = value.get("tags")
         if not isinstance(tags, list):
             raise ValueError(f"Blog entry {index} tags must be a list")
