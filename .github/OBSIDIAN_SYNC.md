@@ -31,7 +31,7 @@
 | `.obsidian/snippets/*.css`, `.obsidian/appearance.json`, `.obsidian/hotkeys.json` | Git 공유 |
 | `.obsidian/community-plugins.json`, 플러그인 파일 및 설정 | Git 공유. 플러그인 업데이트는 한 기기에서 수행 후 확인 |
 | `.obsidian/workspace.json`, `.obsidian/workspace-mobile.json`, `.obsidian/cache/` | 기기별 유지, Git 제외 |
-| `Resources/PDF/` | Git 제외. 양쪽에서 필요한 PDF가 있는지 따로 확인 |
+| `Resources/PDF/` | Git 제외. PDF를 두는 기기에서만 로컬로 보관 |
 | `.trash/` 및 기타 임시 파일 | Git 제외 |
 
 ## 플러그인·CSS 변경 절차
@@ -60,7 +60,7 @@
 - GitHub 추적 노트 83개(Markdown·Canvas)를 조사했고, 2바이트 `{}`만 포함한 미사용 `무제.canvas`를 제거했다. `테스트3.md`는 학습 상태·태그가 기록되어 있어 유지한다.
 - 첨부 이미지의 동일 Git blob 그룹은 6개이며, 7개 사본이 중복된다. `Study/Infra/Nginx/2. 요청은 어떻게 Spring Boot까지 가는가.md`는 `Pasted image 20260916153258.png`를, `Study/Database/입문/1. DBMS와 관계형 데이터베이스.md`는 `Pasted image 20261007151412.png`·`Pasted image 20261007151422.png`를, `Study/Database/입문/2. 데이터베이스를 실제로 사용하기 + SQL의 역할.md`는 `Pasted image 20261007162447.png`를 참조한다.
 - 2026-09-28 스크린샷 중복 그룹은 GitHub 추적 노트에서 직접 이미지 참조가 확인되지 않았다. **하지만 데스크탑 미반영 노트는 검증되지 않았으므로 중복 이미지 전체를 삭제 보류한다.** 아래의 기기별 점검 후 삭제 대상을 다시 판정한다.
-- `Mermaid Lens`(보기·확대)와 `Mermaid Tools`(작성용 툴바), `Image Grid`(그리드), `Image Captions`(캡션), `Better Live Preview Image`(편집 모드 보조)는 기능이 달라 유지한다. `Code Styler`는 설치 파일이 있으나 활성화 목록에는 없으므로 설정·실행 파일을 그대로 유지한다.
+- `Mermaid Lens`(보기·확대)와 `Mermaid Tools`(작성용 툴바), `Image Grid`(그리드), `Image Captions`(캡션), `Better Live Preview Image`(편집 모드 보조)는 기능이 달라 유지한다.
 - 공유 CSS에서는 동작이 동일한 Mermaid 미디어 쿼리 및 필터 규칙만 중복 제거했다. 실제 Obsidian 화면의 표시 상태는 각 기기에서 Pull 후 확인해야 한다.
 
 ## 백업
@@ -126,9 +126,11 @@ ZIP 파일의 SHA-256, 중요 파일 및 파일 수를 검사하고, `-RestoreTe
 
 노트와 플러그인이 사용하는 첨부 파일은 보존한다. 파일명 변경/삭제 전에는 해당 파일의 Wikilink, Markdown 링크 및 기기별 미반영 노트를 함께 검사한다.
 
-### PDF Plus 임시 설정
+### 제거된 플러그인 (2026-12-24)
 
-`data.json.backup` 및 `data.json.before-fix`는 활성 설정이 아닌 과거 수동 백업이다. Git 기록에 원본 blob이 남아 있어 복구 가능하며, 현재 `data.json`은 수정하지 않는다.
+- PDF++·Code Styler는 이미 제거되었고, Dataview는 사용하지 않는 Daily Tech 대시보드와 함께 제거했다. PDF++ 전용 CSS도 정리했다.
+- `.gitignore`의 `pdf-plus`·`code-styler` 항목은 다른 기기에 남은 로컬 파일이 자동 커밋되지 않도록 유지한다.
+- Pull 후 각 기기에서 Obsidian을 완전히 종료했다가 다시 실행한다.
 
 ## 2026-11-24 — 복원 후 초기 화면 이상 진단
 
@@ -138,7 +140,7 @@ ZIP 파일의 SHA-256, 중요 파일 및 파일 수를 검사하고, `-RestoreTe
 1. 문제가 있는 기기에서 화면을 캡처하고 개발자 도구 Console의 오류와 Obsidian 버전을 확인한다. 인증 정보와 개인 경로 등은 공유 전에 제거한다.
 2. 진행 중 Git 동기화가 끝난 뒤 Obsidian을 완전히 종료하고 Vault의 `.obsidian` 설정을 Vault 외부에 백업한다. `workspace.json`만 백업 위치로 이동한 후 다시 실행한다. 파일·노트·공유 설정은 변경하지 않는다. 배치가 초기화되므로 필요하면 원래 파일을 복원한다.
 3. 재현되면 제한 모드에서 커뮤니티 플러그인 없이 실행을 비교한다. CSS 스니펫은 별개로 비활성화해 비교한다. 테스트 중 설정 변경이 다른 기기에 자동 커밋되지 않도록 Git 플러그인의 동기화를 중지하거나 별도 진단용 복사본을 사용한다.
-4. 플러그인 없이 정상일 때 하나씩 또는 그룹으로 활성화한다. 우선 후보는 그래프 자동 활성화(Extended Graph), 편집 UI(Editing Toolbar), Style Settings 및 최근 설치 Scroll Line이다. Dataview·Excalidraw·Git 초기 로딩도 비교한다. 후보는 원인 확정이 아니다.
+4. 플러그인 없이 정상일 때 하나씩 또는 그룹으로 활성화한다. 우선 후보는 그래프 자동 활성화(Extended Graph), 편집 UI(Editing Toolbar), Style Settings 및 최근 설치 Scroll Line이다. Excalidraw·Git 초기 로딩도 비교한다. 후보는 원인 확정이 아니다.
 5. 원인이 확인될 때만 해당 설정·플러그인·CSS를 최소 변경한다. 기존 그래프 색상, 기능 및 사용자 설정을 무관하게 제거하지 않는다. 두 기기에서 콜드 스타트와 탭 전환을 다시 확인한다.
 
 원격 검토에서 `extended-graph`의 전역 그래프 자동 활성화와 노드 통계, Obsidian Git의 부팅 Pull이 켜져 있다. 실제 문제와의 인과관계는 미검증이다.

@@ -6,7 +6,6 @@ on:
       - daily-tech
     paths:
       - "References/Tech Articles/**"
-      - "Templates/Tech Article.md"
       - "scripts/validate_daily_tech.py"
       - "scripts/test_daily_tech.py"
       - "scripts/export_daily_tech_index.py"
@@ -17,11 +16,12 @@ on:
   pull_request:
     paths:
       - "References/Tech Articles/**"
-      - "Templates/Tech Article.md"
       - "scripts/validate_daily_tech.py"
       - "scripts/test_daily_tech.py"
       - "scripts/export_daily_tech_index.py"
       - "scripts/test_daily_tech_index.py"
+      - "scripts/preflight_daily_tech.py"
+      - "scripts/test_daily_tech_preflight.py"
       - ".github/workflows/daily-tech-validation.yml"
   workflow_dispatch:
 permissions:
@@ -43,8 +43,6 @@ jobs:
         run: python scripts/validate_daily_tech.py
       - name: Test archive safety checks
         run: python -m unittest scripts/test_daily_tech.py scripts/test_daily_tech_preflight.py scripts/test_daily_tech_index.py -v
-      - name: Test Dataview dashboard interactions
-        run: node "References/Tech Articles/Dashboard/view.test.cjs"
       - name: Preflight additions-only staging against latest main
         if: github.ref == 'refs/heads/daily-tech'
         run: |

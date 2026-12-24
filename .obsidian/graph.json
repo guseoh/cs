@@ -8,13 +8,6 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "path:/^Wiki\\//",
-      "color": {
-        "a": 1,
-        "rgb": 8284561
-      }
-    },
-    {
       "query": "path:/^Study\\//",
       "color": {
         "a": 1,

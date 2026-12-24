@@ -9,7 +9,7 @@
    - Strong / Inline Code
    - IntelliJ Dark-inspired Shared Code Colors
    - Image Grid / Image Captions
-   - Mermaid / PDF Plus
+   - Mermaid
    - Auto Card Link / Link Mention
    - Style Settings 지원
    ========================================= */
@@ -345,7 +345,6 @@ body {
     --mermaid-diagram-size: 78%;
     --mermaid-diagram-max-width: 920px;
 
-    --pdf-plus-image-width: 360px;
     --image-grid-width: 900px;
     --image-grid-height: 240px;
     --image-grid-caption-gap: 6px;
@@ -1417,79 +1416,6 @@ figcaption.image-captions-caption {
 .markdown-rendered a.external-link:hover {
     color: var(--link-color);
     text-decoration-color: var(--link-color);
-}
-
-/* =========================================
-   28. PDF Plus 이미지
-   ========================================= */
-
-/*
-   기존 WebP 정렬 규칙 유지.
-   모든 WebP 이미지에 적용될 수 있음.
-*/
-
-:is(
-    .markdown-source-view.mod-cm6,
-    .markdown-preview-view,
-    .markdown-rendered
-) .internal-embed.image-embed[src*=".webp"] {
-    display: block !important;
-
-    width: var(--pdf-plus-image-width) !important;
-    max-width: var(--pdf-plus-image-width) !important;
-
-    position: relative !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-
-    margin-top: 18px !important;
-    margin-bottom: 18px !important;
-}
-
-:is(
-    .markdown-source-view.mod-cm6,
-    .markdown-preview-view,
-    .markdown-rendered
-) .internal-embed.image-embed[src*=".webp"] img {
-    display: block !important;
-
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-}
-
-/* 이미지 그리드 내부에서는 중앙 정렬 해제 */
-
-.image-grid
-.internal-embed.image-embed[src*=".webp"] {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-
-    position: static !important;
-    left: auto !important;
-    transform: none !important;
-
-    margin: 0 !important;
-}
-
-/* PDF Plus 좌표 링크 숨김 */
-
-:is(
-    .markdown-preview-view,
-    .markdown-rendered
-) p:has(
-    a.internal-link[data-href*=".pdf#page="][data-href*="&rect="]
-) {
-    display: none !important;
-}
-
-.markdown-source-view.mod-cm6
-.cm-line:has(
-    a.internal-link[data-href*=".pdf#page="][data-href*="&rect="]
-) {
-    display: none !important;
 }
 
 /* =========================================
