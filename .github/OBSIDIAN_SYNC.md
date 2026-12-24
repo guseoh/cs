@@ -1,6 +1,6 @@
 # Obsidian 멀티 기기 동기화 운영 가이드
 
-이 Vault는 **데스크탑과 노트북의 로컬 Git 저장소 ↔ GitHub `guseoh/cs`(`main`)** 구조로 관리한다.
+이 Vault는 **데스크탑과 노트북의 로컬 Git 저장소 ↔ GitHub `guseoh/notes`(`main`)** 구조로 관리한다. (구 저장소명 `guseoh/cs`에서 이름 변경, AI 장기 기억 Wiki는 `guseoh/llm-wiki`로 분리됨)
 
 ## 동기화 규칙
 
