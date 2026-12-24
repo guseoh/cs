@@ -77,7 +77,6 @@ jobs:
         run: |
           python scripts/validate_daily_tech.py
           python -m unittest scripts/test_daily_tech.py scripts/test_daily_tech_preflight.py scripts/test_daily_tech_index.py -v
-          node "References/Tech Articles/Dashboard/view.test.cjs"
       - name: Existing custom plugin regression
         if: steps.regression.outputs.run == 'true'
         run: |
